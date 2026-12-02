@@ -257,6 +257,7 @@ nav.tabs .dot { position: absolute; top: 2px; left: calc(50% + 8px); min-width: 
 .ver { font: 600 .9em ui-monospace, Menlo, Consolas, monospace; color: var(--accent); }
 .clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .hidden { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -275,7 +276,7 @@ const S = {
 let DATA = S.get("data", null);
 let KEY = S.get("key", "");
 let CHECKS = S.get("checks", {});
-const PREFS = Object.assign({ lang: (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en", theme: "dark", big: false, wallet: "up", todo: "open" }, S.get("prefs", {}));
+const PREFS = Object.assign({ alerts: true, lang: (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en", theme: "dark", big: false, wallet: "up", todo: "open" }, S.get("prefs", {}));
 const savePrefs = () => S.set("prefs", PREFS);
 
 /* ------------------------------------------------------------------ i18n */
@@ -306,6 +307,9 @@ const UI = {
   sBooked: ["已订", "Booked"], sNot: ["未订", "Not booked"], sCancel: ["已取消", "Cancelled"],
   chg: ["{n} 处修改", "{n} changed"], add: ["{n} 项新增", "{n} new"], rem: ["{n} 项删除", "{n} removed"], days: ["{n} 天有变化", "{n} days changed"],
   sameVer: ["两部手机版本号一样，就是同一份数据。", "If both phones show the same version, they have the same data."],
+  notHosted: ["网上还没有数据：请用下面的「导入文件」，选收到的 trip_data.enc", "No online copy yet — use “import a file” below and pick the trip_data.enc you were sent"],
+  codeFirst: ["先在上面输入行程码，再导入文件", "Type the trip code above first, then import the file"],
+  overdueAlerts: ["逾期提醒", "Overdue alerts"], on: ["开", "On"], off: ["关", "Off"], alertsOff: ["已关闭逾期提醒（更多 → 设置 可重新打开）", "Overdue alerts off (turn back on in More → Settings)"],
   lock: ["清除这台手机上的行程数据", "Remove trip data from this phone"], lockConfirm: ["确定清除？勾选记录也会清除。", "Remove all trip data and check marks from this phone?"],
   tomorrow: ["明天", "Tomorrow"], overdueN: ["{n} 项待办逾期", "{n} to-dos overdue"],
 };
@@ -546,7 +550,8 @@ function viewToday() {
     d.city ? h("div", { class: "route" }, h("span", { class: "chip" }, icon("pin"), tr(d.city))) : null));
 
   const od = overdueTodos();
-  if (od.length) out.push(h("a", { class: "banner danger", href: "#todo", style: "text-decoration:none" }, icon("alert"), h("div", {}, h("b", {}, t("overdueN", { n: od.length })))));
+  if (od.length && PREFS.alerts) out.push(h("a", { class: "banner danger", href: "#todo", style: "text-decoration:none" }, icon("alert"), h("div", { class: "grow" }, h("b", {}, t("overdueN", { n: od.length }))),
+    h("button", { "aria-label": t("close"), style: "background:none;border:0;color:inherit;padding:0 2px;font-size:1.2em;line-height:1", onclick: (e) => { e.preventDefault(); e.stopPropagation(); PREFS.alerts = false; savePrefs(); toast(t("alertsOff")); render(); } }, "×")));
   out.push(deadlineBanners(72));
 
   // up next
@@ -723,7 +728,8 @@ function viewMore(sub) {
     h("div", { class: "card list" },
       h("div", { class: "set" }, h("div", { class: "lb" }, t("language")), h("div", { class: "opt" }, opt("lang", "zh", "中文"), opt("lang", "en", "English"))),
       h("div", { class: "set" }, h("div", { class: "lb" }, t("theme")), h("div", { class: "opt" }, opt("theme", "dark", t("dark")), opt("theme", "auto", t("auto")), opt("theme", "light", t("light")))),
-      h("div", { class: "set" }, h("div", { class: "lb" }, t("textSize")), h("div", { class: "opt" }, opt("big", false, t("normal")), opt("big", true, t("large"))))),
+      h("div", { class: "set" }, h("div", { class: "lb" }, t("textSize")), h("div", { class: "opt" }, opt("big", false, t("normal")), opt("big", true, t("large")))),
+      h("div", { class: "set" }, h("div", { class: "lb" }, t("overdueAlerts")), h("div", { class: "opt" }, opt("alerts", true, t("on")), opt("alerts", false, t("off"))))),
     sec(t("data")),
     h("div", { class: "card list" },
       h("div", { class: "set" },
@@ -731,7 +737,7 @@ function viewMore(sub) {
         h("div", { class: "small muted", style: "margin-top:4px" }, t("generated") + " " + (DATA.generated_at || "").replace("T", " ").slice(0, 16)),
         h("div", { class: "tiny faint", style: "margin-top:6px" }, t("sameVer"))),
       h("button", { class: "lrow", onclick: () => checkUpdate(true) }, icon("refresh"), h("span", { class: "grow" }, t("checkUpdate"))),
-      h("label", { class: "lrow" }, icon("clip"), h("span", { class: "grow" }, t("importFile")), h("input", { type: "file", class: "hidden", onchange: (e) => importFile(e.target.files[0]) }))),
+      h("label", { class: "lrow", style: "position:relative" }, icon("clip"), h("span", { class: "grow" }, t("importFile")), h("input", { type: "file", class: "vh", onchange: (e) => importFile(e.target) }))),
     h("div", { class: "btns", style: "margin-top:18px" }, h("button", { class: "btn", style: "color:var(--danger)", onclick: () => { if (confirm(t("lockConfirm"))) { S.del("data"); S.del("key"); S.del("checks"); location.hash = ""; location.reload(); } } }, t("lock"))),
   ];
 }
@@ -747,7 +753,7 @@ function viewUnlock() {
     err.textContent = "";
     const code = inp.value.trim();
     try { const d = await fetchData(code); KEY = code; S.set("key", code); setData(d, false); location.hash = "#today"; render(); }
-    catch (e) { err.textContent = e.message === "net" ? t("needNet") : t("wrongCode"); }
+    catch (e) { err.textContent = e.message === "net" ? t("needNet") : e.message === "missing" ? t("notHosted") : t("wrongCode"); }
   };
   inp.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
   return [h("div", { class: "unlock" },
@@ -759,7 +765,7 @@ function viewUnlock() {
     inp, err,
     h("button", { class: "btn primary block", style: "margin-top:6px", onclick: go }, t("unlock")),
     installBtn(),
-    h("label", { class: "btn block", style: "margin-top:10px;background:none" }, t("orFile"), h("input", { type: "file", class: "hidden", onchange: (e) => importFile(e.target.files[0]) })))];
+    h("label", { class: "btn block", style: "margin-top:10px;background:none;position:relative" }, t("orFile"), h("input", { type: "file", class: "vh", onchange: (e) => importFile(e.target, inp.value.trim()) })))];
 }
 let deferredInstall = null;
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstall = e; if (!DATA) render(); });
@@ -777,8 +783,10 @@ async function decrypt(env, code) {
 function valid(d) { return d && Array.isArray(d.days) && d.days.length && Array.isArray(d.bookings) && Array.isArray(d.todos) && d.hash; }
 async function fetchData(code) {
   let env;
-  try { const r = await fetch("data.enc?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw 0; env = await r.json(); }
-  catch (e) { throw new Error("net"); }
+  let r;
+  try { r = await fetch("data.enc?t=" + Date.now(), { cache: "no-store" }); } catch (e) { throw new Error("net"); }
+  if (r.status === 404) throw new Error("missing");
+  try { if (!r.ok) throw 0; env = await r.json(); } catch (e) { throw new Error("net"); }
   let d;
   try { d = await decrypt(env, code); } catch (e) { throw new Error("code"); }
   if (!valid(d)) throw new Error("code");
@@ -816,18 +824,25 @@ async function checkUpdate(manual) {
     const d = await fetchData(KEY);
     if (DATA && d.hash === DATA.hash) { if (manual) toast(t("upToDate")); }
     else { setData(d, true); render(); }
-  } catch (e) { if (manual) toast(e.message === "net" ? t("offline") : t("wrongCode")); }
+  } catch (e) { if (manual) toast(e.message === "net" ? t("offline") : e.message === "missing" ? t("notHosted") : t("wrongCode")); }
   finally { checking = false; }
 }
-async function importFile(file) {
+async function importFile(input, typedCode) {
+  const file = input.files && input.files[0];
   if (!file) return;
   try {
     const j = JSON.parse(await file.text());
     let d = j;
-    if (j.ct) { const code = KEY || prompt(t("unlockTitle")) || ""; d = await decrypt(j, code); if (!KEY) { KEY = code; S.set("key", code); } }
+    if (j.ct) {
+      let code = KEY || typedCode;
+      if (!code) code = (window.prompt && prompt(t("unlockTitle"))) || "";
+      d = await decrypt(j, code);
+      KEY = code; S.set("key", code);
+    }
     if (!valid(d)) throw 0;
     setData(d, true); location.hash = "#today"; render();
-  } catch (e) { toast(t("wrongCode")); }
+  } catch (e) { toast(typedCode === "" && !KEY ? t("codeFirst") : t("wrongCode")); }
+  finally { input.value = ""; } // same file can be picked again
 }
 
 /* ------------------------------------------------------------------ shell */
@@ -841,7 +856,7 @@ function applyPrefs() {
 function updateBadge() {
   const a = document.querySelector('nav.tabs a[href="#todo"]');
   if (!a || !DATA) return;
-  const n = overdueTodos().length;
+  const n = PREFS.alerts ? overdueTodos().length : 0;
   let dot = a.querySelector(".dot");
   if (n && !dot) { dot = h("span", { class: "dot" }); a.append(dot); }
   if (dot) { if (n) dot.textContent = n; else dot.remove(); }
@@ -874,7 +889,7 @@ if (!valid(DATA)) DATA = null;
 render();
 if (KEY && !DATA) fetchData(KEY).then((d) => { setData(d, false); render(); }).catch(() => {});
 else checkUpdate(false);
-setInterval(() => { if (DATA && document.visibilityState === "visible" && ["", "#", "#today"].includes(location.hash)) render(); }, 60000);
+setInterval(() => { if (DATA && document.visibilityState === "visible" && ["", "#", "#today"].includes(location.hash) && !document.querySelector(".tl li.open, .next .small:not(.clamp), .ov")) render(); }, 60000);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 </script>
