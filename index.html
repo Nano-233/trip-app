@@ -373,9 +373,15 @@ nav.tabs .dot { position: absolute; top: 2px; left: calc(50% + 8px); min-width: 
 .ov .addr2 { font-size: 1.5em; line-height: 1.45; font-weight: 600; }
 .ov .tel2 { font-size: 1.3em; margin-top: 16px; }
 
-.ovs { padding: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #0b0f0e; }
-.ovbar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 10px; padding: calc(env(safe-area-inset-top) + 10px) 14px 10px; background: rgba(11,15,14,.92); color: #efeadc; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.shots { padding: 8px 8px calc(env(safe-area-inset-bottom) + 24px); }
+.ovs { padding: 0; overflow: hidden; background: #0b0f0e; }
+.ovbar .grow { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shotscroll { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; overscroll-behavior: contain; }
+.zoombar { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 18px); transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(23,33,30,.94); border: 1px solid #2c3a35; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+.zoombar button { min-width: 48px; height: 44px; border: 0; border-radius: 999px; background: transparent; color: #efeadc; font-size: 1.35em; font-weight: 600; line-height: 1; }
+.zoombar button:active { background: rgba(255,255,255,.08); }
+.zoombar .pct { min-width: 66px; font-size: .85em; font-variant-numeric: tabular-nums; color: #b0bbb4; }
+.ovbar { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; padding: calc(env(safe-area-inset-top) + 10px) 14px 10px; background: rgba(11,15,14,.92); color: #efeadc; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.shots { width: 100%; margin: 0 auto; padding: 8px 8px calc(env(safe-area-inset-bottom) + 96px); }
 .shot { display: block; width: 100%; height: auto; border-radius: 10px; margin: 0 auto 10px; }
 .shot-ph { color: #b0bbb4; text-align: center; padding: 60px 12px; border: 1px dashed #2c3a35; border-radius: 10px; margin-bottom: 10px; }
 .bigref { margin-top: 18px; }
@@ -696,10 +702,44 @@ function showBig(b) {
 }
 function showShots(b) {
   const box = h("div", { class: "shots" });
-  let close;
-  const ov = h("div", { class: "ov ovs" },
+  const scroller = h("div", { class: "shotscroll" }, box);
+  let z = 1, close, pinch = null, lastTap = 0;
+  // Zoom = width of the image column relative to the screen (1 = fit width; below 1 shows the whole page smaller).
+  function zoomTo(nz, cx, cy) {
+    nz = Math.min(5, Math.max(0.35, nz));
+    const r = scroller.getBoundingClientRect();
+    if (cx == null) { cx = r.width / 2; cy = r.height / 2; }
+    const x = (scroller.scrollLeft + cx) / z, y = (scroller.scrollTop + cy) / z; // keep this point under the finger
+    z = nz;
+    box.style.width = z * 100 + "%";
+    scroller.scrollLeft = x * z - cx; scroller.scrollTop = y * z - cy;
+    pct.textContent = Math.round(z * 100) + "%";
+  }
+  const pct = h("button", { class: "pct", "aria-label": "100%", onclick: () => zoomTo(1) }, "100%");
+  const at = (x, y) => { const r = scroller.getBoundingClientRect(); return [x - r.left, y - r.top]; };
+  const dist = (ts) => Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY);
+  scroller.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 2) { pinch = { d: dist(e.touches), z }; e.preventDefault(); return; }
+    if (e.touches.length !== 1) return;
+    const now = Date.now(), t0 = e.touches[0];
+    if (now - lastTap < 300) { e.preventDefault(); lastTap = 0; zoomTo(z > 1.2 ? 1 : 2.5, ...at(t0.clientX, t0.clientY)); } // double-tap
+    else lastTap = now;
+  }, { passive: false });
+  scroller.addEventListener("touchmove", (e) => {
+    if (!pinch || e.touches.length !== 2) return;
+    e.preventDefault();
+    const ts = e.touches;
+    zoomTo(pinch.z * dist(ts) / pinch.d, ...at((ts[0].clientX + ts[1].clientX) / 2, (ts[0].clientY + ts[1].clientY) / 2));
+  }, { passive: false });
+  scroller.addEventListener("touchend", (e) => { if (e.touches.length < 2) pinch = null; });
+  scroller.addEventListener("wheel", (e) => { if (!e.ctrlKey) return; e.preventDefault(); zoomTo(z * (e.deltaY < 0 ? 1.1 : 0.9), ...at(e.clientX, e.clientY)); }, { passive: false });
+  const ov = h("div", { class: "ov ovs", ongesturestart: (e) => e.preventDefault() }, // iOS: never zoom the whole page
     h("div", { class: "ovbar" }, h("div", { class: "grow", style: "min-width:0;font-weight:650" }, cleanTitle(tr(b.title))), h("button", { class: "btn", onclick: () => close() }, t("close"))),
-    box);
+    scroller,
+    h("div", { class: "zoombar" },
+      h("button", { "aria-label": "−", onclick: () => zoomTo(z / 1.4) }, "−"),
+      pct,
+      h("button", { "aria-label": "+", onclick: () => zoomTo(z * 1.4) }, "+")));
   for (const pid of b.shots) {
     const ph = h("div", { class: "shot-ph" }, t("loading"));
     box.append(ph);

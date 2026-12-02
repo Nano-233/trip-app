@@ -1,5 +1,5 @@
 // Offline shell. Trip data never goes through this cache: the page keeps its own decrypted copy.
-const CACHE = "trip-shell-v2";
+const CACHE = "trip-shell-v3";
 const SHELL = ["./", "index.html", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {
