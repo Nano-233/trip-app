@@ -6,5 +6,3 @@
 *.md
 !README.md
 
-# Encrypted data is held back until the owner OKs hosting it (see spec.md section 9). Delete this line to allow publishing.
-data.enc
