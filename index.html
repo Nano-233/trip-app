@@ -15,41 +15,161 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
 :root {
-  --bg: #0f1614; --bg2: #121b19; --card: #17211e; --card2: #1d2925; --line: #26332f;
-  --text: #e9e4d7; --muted: #9aa79f; --faint: #66736d;
-  --accent: #74c4b1; --accent-soft: rgba(116,196,177,.13); --on-accent: #0c1311;
-  --warn: #e8b562; --warn-soft: rgba(232,181,98,.12);
-  --danger: #ee8069; --danger-soft: rgba(238,128,105,.12);
-  --ok: #8fcf98; --ok-soft: rgba(143,207,152,.12);
-  --blue: #8db7e6; --blue-soft: rgba(141,183,230,.12);
+  --bg: #0f1614;
+  --bg2: #121b19;
+  --card: #17211e;
+  --card2: #1d2925;
+  --line: #2c3a35;
+  --text: #efeadc;
+  --muted: #b0bbb4;
+  --faint: #7d8a84;
+  --accent: #74c4b1;
+  --accent-soft: rgba(116,196,177,0.16);
+  --on-accent: #0c1311;
+  --warn: #e8b562;
+  --warn-soft: rgba(232,181,98,0.16);
+  --danger: #ee8069;
+  --danger-soft: rgba(238,128,105,0.16);
+  --ok: #8fcf98;
+  --ok-soft: rgba(143,207,152,0.16);
+  --blue: #8db7e6;
+  --blue-soft: rgba(141,183,230,0.16);
+  --k-train: #68a6f6;
+  --k-train-soft: rgba(104,166,246,0.16);
+  --k-flight: #c8b4ff;
+  --k-flight-soft: rgba(200,180,255,0.16);
+  --k-hotel: #f0aa3c;
+  --k-hotel-soft: rgba(240,170,60,0.16);
+  --k-ticket: #f276ae;
+  --k-ticket-soft: rgba(242,118,174,0.16);
+  --k-bus: #46d0a0;
+  --k-bus-soft: rgba(70,208,160,0.16);
+  --k-doc: #a9b0a6;
+  --k-doc-soft: rgba(169,176,166,0.16);
+  --c-chengdu: #f68257;
+  --c-chengdu-soft: rgba(246,130,87,0.16);
+  --c-leshan: #b9a2f8;
+  --c-leshan-soft: rgba(185,162,248,0.16);
+  --c-jiuzhaigou: #7fc8f0;
+  --c-jiuzhaigou-soft: rgba(127,200,240,0.16);
+  --c-guilin: #48c068;
+  --c-guilin-soft: rgba(72,192,104,0.16);
+  --c-yangshuo: #2fd0c0;
+  --c-yangshuo-soft: rgba(47,208,192,0.16);
+  --c-guangzhou: #f06cb0;
+  --c-guangzhou-soft: rgba(240,108,176,0.16);
+  --c-shunde: #c5d94a;
+  --c-shunde-soft: rgba(197,217,74,0.16);
+  --c-transit: #b7ab98;
+  --c-transit-soft: rgba(183,171,152,0.16);
   --shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 6px 20px rgba(0,0,0,.25);
-  --r: 16px; --fs: 16px;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
-  --bg: #e9e3d6; --bg2: #e2dbcc; --card: #f4efe4; --card2: #ece6d8; --line: #d6cdbb;
-  --text: #1d2a2a; --muted: #5f6c68; --faint: #8b948f;
-  --accent: #2c6d63; --accent-soft: rgba(44,109,99,.10); --on-accent: #f4efe4;
-  --warn: #9a6512; --warn-soft: rgba(196,140,40,.14);
-  --danger: #b4432c; --danger-soft: rgba(180,67,44,.10);
-  --ok: #2f7a3e; --ok-soft: rgba(47,122,62,.10);
-  --blue: #2f5f94; --blue-soft: rgba(47,95,148,.10);
+  --bg: #e9e3d6;
+  --bg2: #e2dbcc;
+  --card: #f4efe4;
+  --card2: #ece6d8;
+  --line: #cfc5b0;
+  --text: #17231f;
+  --muted: #4a5853;
+  --faint: #767f7a;
+  --accent: #1f6558;
+  --accent-soft: rgba(31,101,88,0.1);
+  --on-accent: #f4efe4;
+  --warn: #7e5106;
+  --warn-soft: rgba(126,81,6,0.1);
+  --danger: #9c3320;
+  --danger-soft: rgba(156,51,32,0.1);
+  --ok: #25652f;
+  --ok-soft: rgba(37,101,47,0.1);
+  --blue: #2a5a8f;
+  --blue-soft: rgba(42,90,143,0.1);
+  --k-train: #1b56b0;
+  --k-train-soft: rgba(27,86,176,0.1);
+  --k-flight: #6a3fc0;
+  --k-flight-soft: rgba(106,63,192,0.1);
+  --k-hotel: #814f00;
+  --k-hotel-soft: rgba(129,79,0,0.1);
+  --k-ticket: #a0245f;
+  --k-ticket-soft: rgba(160,36,95,0.1);
+  --k-bus: #066e52;
+  --k-bus-soft: rgba(6,110,82,0.1);
+  --k-doc: #575f55;
+  --k-doc-soft: rgba(87,95,85,0.1);
+  --c-chengdu: #a8360f;
+  --c-chengdu-soft: rgba(168,54,15,0.1);
+  --c-leshan: #5f43a8;
+  --c-leshan-soft: rgba(95,67,168,0.1);
+  --c-jiuzhaigou: #17648c;
+  --c-jiuzhaigou-soft: rgba(23,100,140,0.1);
+  --c-guilin: #216e26;
+  --c-guilin-soft: rgba(33,110,38,0.1);
+  --c-yangshuo: #066d6b;
+  --c-yangshuo-soft: rgba(6,109,107,0.1);
+  --c-guangzhou: #a01e6e;
+  --c-guangzhou-soft: rgba(160,30,110,0.1);
+  --c-shunde: #546808;
+  --c-shunde-soft: rgba(84,104,8,0.1);
+  --c-transit: #6b5f4a;
+  --c-transit-soft: rgba(107,95,74,0.1);
   --shadow: 0 1px 2px rgba(60,50,30,.08), 0 4px 14px rgba(60,50,30,.06);
   color-scheme: light;
 }
 @media (prefers-color-scheme: light) {
   :root[data-theme="auto"] {
-    --bg: #e9e3d6; --bg2: #e2dbcc; --card: #f4efe4; --card2: #ece6d8; --line: #d6cdbb;
-    --text: #1d2a2a; --muted: #5f6c68; --faint: #8b948f;
-    --accent: #2c6d63; --accent-soft: rgba(44,109,99,.10); --on-accent: #f4efe4;
-    --warn: #9a6512; --warn-soft: rgba(196,140,40,.14);
-    --danger: #b4432c; --danger-soft: rgba(180,67,44,.10);
-    --ok: #2f7a3e; --ok-soft: rgba(47,122,62,.10);
-    --blue: #2f5f94; --blue-soft: rgba(47,95,148,.10);
+    --bg: #e9e3d6;
+    --bg2: #e2dbcc;
+    --card: #f4efe4;
+    --card2: #ece6d8;
+    --line: #cfc5b0;
+    --text: #17231f;
+    --muted: #4a5853;
+    --faint: #767f7a;
+    --accent: #1f6558;
+    --accent-soft: rgba(31,101,88,0.1);
+    --on-accent: #f4efe4;
+    --warn: #7e5106;
+    --warn-soft: rgba(126,81,6,0.1);
+    --danger: #9c3320;
+    --danger-soft: rgba(156,51,32,0.1);
+    --ok: #25652f;
+    --ok-soft: rgba(37,101,47,0.1);
+    --blue: #2a5a8f;
+    --blue-soft: rgba(42,90,143,0.1);
+    --k-train: #1b56b0;
+    --k-train-soft: rgba(27,86,176,0.1);
+    --k-flight: #6a3fc0;
+    --k-flight-soft: rgba(106,63,192,0.1);
+    --k-hotel: #814f00;
+    --k-hotel-soft: rgba(129,79,0,0.1);
+    --k-ticket: #a0245f;
+    --k-ticket-soft: rgba(160,36,95,0.1);
+    --k-bus: #066e52;
+    --k-bus-soft: rgba(6,110,82,0.1);
+    --k-doc: #575f55;
+    --k-doc-soft: rgba(87,95,85,0.1);
+    --c-chengdu: #a8360f;
+    --c-chengdu-soft: rgba(168,54,15,0.1);
+    --c-leshan: #5f43a8;
+    --c-leshan-soft: rgba(95,67,168,0.1);
+    --c-jiuzhaigou: #17648c;
+    --c-jiuzhaigou-soft: rgba(23,100,140,0.1);
+    --c-guilin: #216e26;
+    --c-guilin-soft: rgba(33,110,38,0.1);
+    --c-yangshuo: #066d6b;
+    --c-yangshuo-soft: rgba(6,109,107,0.1);
+    --c-guangzhou: #a01e6e;
+    --c-guangzhou-soft: rgba(160,30,110,0.1);
+    --c-shunde: #546808;
+    --c-shunde-soft: rgba(84,104,8,0.1);
+    --c-transit: #6b5f4a;
+    --c-transit-soft: rgba(107,95,74,0.1);
     --shadow: 0 1px 2px rgba(60,50,30,.08), 0 4px 14px rgba(60,50,30,.06);
     color-scheme: light;
-  }
+    }
 }
+:root { --r: 16px; --fs: 16px; }
 :root.big { --fs: 18.5px; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { background: var(--bg); }
@@ -61,6 +181,7 @@ body {
 button, input, select { font: inherit; color: inherit; }
 svg { width: 1.15em; height: 1.15em; flex: none; }
 .chip svg { width: 13px; height: 13px; }
+.chip.city { background: var(--c1s); color: var(--c1); border-color: transparent; }
 button { cursor: pointer; }
 a { color: var(--accent); }
 .wrap { max-width: 640px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 96px); }
@@ -123,7 +244,8 @@ a { color: var(--accent); }
 .tl::before { content: ""; position: absolute; left: 75px; top: 10px; bottom: 10px; width: 2px; background: var(--line); border-radius: 2px; }
 .tl li { position: relative; display: grid; grid-template-columns: 62px 1fr; gap: 0 28px; padding: 10px 0; }
 .tl li::before { content: ""; position: absolute; left: 70px; top: 18px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--faint); }
-.tl li.booked::before { border-color: var(--ok); }
+.tl li[class*="k-"]::before { border-color: var(--kc, var(--faint)); }
+.tl li.booked::before { background: var(--kc, var(--ok)); border-color: var(--kc, var(--ok)); }
 .tl li.isnext::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
 .tl li.past { opacity: .5; }
 .tl .tm { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; font-size: .88em; padding-top: 4px; color: var(--muted); line-height: 1.25; overflow-wrap: normal; word-break: keep-all; hyphens: auto; }
@@ -131,7 +253,7 @@ a { color: var(--accent); }
 .tl li.isnext .tm { color: var(--accent); }
 .tl .bd { min-width: 0; }
 .tl .ti { font-weight: 650; line-height: 1.35; }
-.tl .de { color: var(--muted); font-size: .9em; margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tl .de { color: var(--muted); font-size: .92em; margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .tl li.open .de { -webkit-line-clamp: unset; display: block; }
 .tl .nt { font-size: .86em; margin-top: 6px; padding: 6px 10px; border-radius: 10px; background: var(--card2); color: var(--muted); display: none; }
 .tl li.open .nt, .tl .nt.warn { display: block; }
@@ -182,8 +304,16 @@ a { color: var(--accent); }
 .tk .top { display: flex; gap: 12px; align-items: flex-start; }
 .tk .ic { flex: none; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: var(--card2); color: var(--muted); }
 .tk .ic svg { width: 20px; height: 20px; }
-.tk.ok .ic { background: var(--ok-soft); color: var(--ok); }
-.tk.todo .ic { background: var(--warn-soft); color: var(--warn); }
+.tk { position: relative; overflow: hidden; }
+.tk::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--kc, var(--line)); }
+.k-train { --kc: var(--k-train); --kcs: var(--k-train-soft); }
+.k-flight { --kc: var(--k-flight); --kcs: var(--k-flight-soft); }
+.k-hotel { --kc: var(--k-hotel); --kcs: var(--k-hotel-soft); }
+.k-ticket { --kc: var(--k-ticket); --kcs: var(--k-ticket-soft); }
+.k-bus { --kc: var(--k-bus); --kcs: var(--k-bus-soft); }
+.k-doc { --kc: var(--k-doc); --kcs: var(--k-doc-soft); }
+.tk .ic { background: var(--kcs, var(--card2)); color: var(--kc, var(--muted)); }
+.shot-btn { background: var(--kcs, var(--accent-soft)); color: var(--kc, var(--accent)); border-color: transparent; }
 .tk .ti { font-weight: 650; line-height: 1.35; }
 .tk .when { font-size: .82em; color: var(--muted); margin-top: 2px; }
 .tk .how { font-size: .9em; color: var(--muted); margin-top: 8px; }
@@ -195,6 +325,9 @@ a { color: var(--accent); }
 .addr { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--card2); font-size: .95em; line-height: 1.45; }
 
 /* day list */
+.day { position: relative; overflow: hidden; }
+.day::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(var(--c1), var(--c2)); }
+.day .dt .d { color: var(--c1); }
 .day { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; padding: 13px 14px; text-decoration: none; color: inherit; }
 .day .dt { text-align: center; line-height: 1.05; }
 .day .dt .d { font-size: 1.55em; font-weight: 750; font-variant-numeric: tabular-nums; }
@@ -203,7 +336,7 @@ a { color: var(--accent); }
 .day .hl { font-size: .85em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .day .hotel { font-size: .78em; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
 .day.today { border-color: var(--accent); background: linear-gradient(90deg, var(--accent-soft), transparent 60%), var(--card); }
-.day.today .dt .d { color: var(--accent); }
+.day.today .dt .d { color: var(--c1); }
 .day.past { opacity: .55; }
 .day .chev { color: var(--faint); }
 .dlist .card + .card { margin-top: 8px; }
@@ -239,6 +372,15 @@ nav.tabs .dot { position: absolute; top: 2px; left: calc(50% + 8px); min-width: 
 .ov .big { font-size: 2.1em; font-weight: 750; line-height: 1.3; margin: 18px 0 14px; }
 .ov .addr2 { font-size: 1.5em; line-height: 1.45; font-weight: 600; }
 .ov .tel2 { font-size: 1.3em; margin-top: 16px; }
+
+.ovs { padding: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #0b0f0e; }
+.ovbar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 10px; padding: calc(env(safe-area-inset-top) + 10px) 14px 10px; background: rgba(11,15,14,.92); color: #efeadc; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.shots { padding: 8px 8px calc(env(safe-area-inset-bottom) + 24px); }
+.shot { display: block; width: 100%; height: auto; border-radius: 10px; margin: 0 auto 10px; }
+.shot-ph { color: #b0bbb4; text-align: center; padding: 60px 12px; border: 1px dashed #2c3a35; border-radius: 10px; margin-bottom: 10px; }
+.bigref { margin-top: 18px; }
+.bigref .k { color: var(--muted); font-size: .9em; font-weight: 600; }
+.bigref .v { font: 700 2em/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .04em; overflow-wrap: anywhere; }
 
 /* toast */
 .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 86px); transform: translateX(-50%) translateY(20px); opacity: 0; background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: .9em; transition: .2s; pointer-events: none; z-index: 60; max-width: calc(100% - 32px); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
@@ -276,7 +418,7 @@ const S = {
 let DATA = S.get("data", null);
 let KEY = S.get("key", "");
 let CHECKS = S.get("checks", {});
-const PREFS = Object.assign({ alerts: true, lang: (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en", theme: "dark", big: false, wallet: "up", todo: "open" }, S.get("prefs", {}));
+const PREFS = Object.assign({ alerts: true, map: "amap", lang: (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en", theme: "dark", big: false, wallet: "up", todo: "open" }, S.get("prefs", {}));
 const savePrefs = () => S.set("prefs", PREFS);
 
 /* ------------------------------------------------------------------ i18n */
@@ -310,6 +452,10 @@ const UI = {
   notHosted: ["网上还没有数据：请用下面的「导入文件」，选收到的 trip_data.enc", "No online copy yet — use “import a file” below and pick the trip_data.enc you were sent"],
   codeFirst: ["先在上面输入行程码，再导入文件", "Type the trip code above first, then import the file"],
   overdueAlerts: ["逾期提醒", "Overdue alerts"], on: ["开", "On"], off: ["关", "Off"], alertsOff: ["已关闭逾期提醒（更多 → 设置 可重新打开）", "Overdue alerts off (turn back on in More → Settings)"],
+  shots: ["截图", "Screenshot"], showBig: ["出示", "Show"], loading: ["正在解密…", "Decrypting…"],
+  shotOffline: ["没网：这张截图还没存到手机上", "Offline: this screenshot isn't saved on the phone yet"], needCode: ["要先输入行程码才能看截图", "Enter the trip code first to see screenshots"],
+  shotsSaved: ["截图已存到手机：{n}/{t}", "Screenshots saved on phone: {n}/{t}"], mapApp: ["地图 App", "Map app"], amap: ["高德", "Amap"], baidu: ["百度", "Baidu"],
+  checkoutToday: ["今天退房", "Check out today"],
   lock: ["清除这台手机上的行程数据", "Remove trip data from this phone"], lockConfirm: ["确定清除？勾选记录也会清除。", "Remove all trip data and check marks from this phone?"],
   tomorrow: ["明天", "Tomorrow"], overdueN: ["{n} 项待办逾期", "{n} to-dos overdue"],
 };
@@ -354,6 +500,9 @@ const ICONS = {
   bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
   gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+  expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  out: '<path d="M14 4h6v16h-6M10 8l-4 4 4 4M6 12h10"/>',
 };
 function icon(name) {
   const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -436,6 +585,40 @@ function bookingFor(item, iso) {
 }
 // "On the day" items quietly lapse once their day is over; only booking / confirm tasks can be overdue.
 const lapsed = (x) => x.type === "当天" && x.date < todayIso() && !isDone(x);
+const checkoutOf = (b) => (b.dates.length > 1 ? b.dates[b.dates.length - 1] : addDays(b.dates[0], 1));
+const CITY_KEYS = [["成都", "chengdu"], ["乐山", "leshan"], ["九寨", "jiuzhaigou"], ["黄龙", "jiuzhaigou"], ["桂林", "guilin"], ["阳朔", "yangshuo"], ["广州", "guangzhou"], ["顺德", "shunde"], ["佛山", "shunde"]];
+const cityKey = (zh) => (CITY_KEYS.find(([c]) => (zh || "").includes(c)) || [0, "transit"])[1];
+const citiesOf = (zh) => (zh || "").split(/→|->|\//).map((s) => s.replace(/[（(].*?[)）]/g, "").trim()).filter(Boolean);
+const cityStyle = (zh) => { const cs = citiesOf(zh), a = cityKey(cs[0]), b = cityKey(cs[cs.length - 1]); return `--c1: var(--c-${a}); --c1s: var(--c-${a}-soft); --c2: var(--c-${b})`; };
+function itemKind(it) {
+  const s = it.title;
+  if (/^(高铁|动车)|^[GDC]\d/.test(s)) return "train";
+  if (/航班|^飞|落地/.test(s)) return "flight";
+  if (/打车|滴滴|地铁|直通车|接驳|大巴|观光车|出发去|公交|→/.test(s)) return "bus";
+  if (/入住|退房|酒店|寄存/.test(s)) return "hotel";
+  if (it.booking === "已订" || /门票|船|票/.test(s)) return "ticket";
+  return "none";
+}
+function itemPlace(it) {
+  const t0 = cleanTitle(it.title);
+  if (/^(高铁|动车|航班|地铁)|号线|午餐|晚餐|早餐|午饭|晚饭|餐饮|睡|休息|收拾|酒店|入住|退房|补觉|寄存/.test(t0)) return null;
+  const q = (t0.includes("→") ? t0.split("→").pop() : t0).replace(/[（(].*?[)）]/g, "").replace(/^(打车|滴滴|步行|坐|去|到)\s*/, "").split(/\s*[\/／+、]\s*| 或 /)[0].trim();
+  return q.length >= 2 && q.length <= 20 ? q : null;
+}
+function itemCity(d, idx) {
+  const cs = citiesOf(d.city);
+  if (cs.length < 2) return cs[0] || "";
+  const ti = d.items.findIndex((it) => /高铁|动车|航班|船/.test(it.title) && it.title.includes("→"));
+  return ti >= 0 && idx > ti ? cs[cs.length - 1] : cs[0];
+}
+// Amap (Gaode) web link with callnative=1 opens the Amap app when installed; Baidu link opens its web/app page.
+function mapHref(q, city) {
+  const kw = city && !q.includes(city) ? city + " " + q : q;
+  return PREFS.map === "baidu"
+    ? "https://api.map.baidu.com/place/search?query=" + encodeURIComponent(kw) + "&region=" + encodeURIComponent(city || "全国") + "&output=html&src=webapp.trip.app"
+    : "https://uri.amap.com/search?keyword=" + encodeURIComponent(kw) + (city ? "&city=" + encodeURIComponent(city) : "") + "&callnative=1&src=trip.app";
+}
+const mapBtn = (q, city) => h("a", { class: "btn", href: mapHref(q, city), target: "_blank", rel: "noopener", onclick: (e) => e.stopPropagation() }, icon("pin"), t(PREFS.map === "baidu" ? "baidu" : "amap"));
 const overdueTodos = () => DATA.todos.filter((x) => !isDone(x) && !lapsed(x) && x.date < todayIso());
 const hotelLabel = (b) => (L() ? hotelName({ title: tr(b.title) }) : hotelName(b));
 const hotelName = (b) => cleanTitle(b.title).replace(/\d{1,2}\/\d{1,2}(\s*[–-]\s*\d{1,2}\/\d{1,2})?/, "").replace(/\s+/g, " ").trim();
@@ -451,7 +634,7 @@ function ticketCard(b, opts = {}) {
   if (b.gate) metas.push([t("gate"), b.gate]);
   if (b.checkin) metas.push([t("checkin"), tr(b.checkin)]);
   if (b.cancel) metas.push([t("cancel"), tr(b.cancel)]);
-  return h("div", { class: `card tk ${ok ? "ok" : b.status === "未订" ? "todo" : ""} ${past ? "past" : ""}` },
+  return h("div", { class: `card tk k-${k} ${past ? "past" : ""}` },
     h("div", { class: "top" },
       h("div", { class: "ic" }, icon(k)),
       h("div", { class: "grow" },
@@ -461,36 +644,77 @@ function ticketCard(b, opts = {}) {
     metas.length ? h("dl", { class: "meta" }, metas.map(([a, v]) => [h("dt", {}, a), h("dd", {}, rich(v))])) : null,
     b.how && !opts.compact ? h("div", { class: "how" }, rich(tr(b.how))) : null,
     b.note ? h("div", { class: "note " + (b.note.includes("⚠") ? "warn" : "") }, rich(tr(b.note))) : null,
-    b.address ? addressBlock(hotelName(b), b.address, b.tel) : (b.tel || []).length ? h("div", { class: "btns" }, b.tel.map(telBtn)) : null,
+    b.address ? h("div", { class: "addr" }, b.address) : null,
+    actions(b),
     (b.files || []).length && !opts.compact ? h("div", { class: "file" }, icon("clip"), t("file") + "：" + b.files.join(" · ")) : null);
 }
+function actions(b) {
+  const q = b.place || b.address;
+  const row = [
+    (b.shots || []).length ? shotBtn(b) : null,
+    (b.refs || []).length ? bigBtn(b) : null,
+    b.address ? h("button", { class: "btn", onclick: (e) => { e.stopPropagation(); driver(b.kind === "hotel" ? hotelName(b) : cleanTitle(b.title), b.address, b.tel); } }, icon("car"), t("showDriver")) : null,
+    q && b.status !== "已取消" ? mapBtn(q) : null,
+    (b.tel || []).slice(0, 2).map(telBtn),
+  ].flat().filter(Boolean);
+  return row.length ? h("div", { class: "btns" }, row) : null;
+}
+const shotBtn = (b) => h("button", { class: "btn shot-btn", onclick: (e) => { e.stopPropagation(); showShots(b); } }, icon("image"), t("shots") + (b.shots.length > 1 ? " ×" + b.shots.length : ""));
+const bigBtn = (b) => h("button", { class: "btn", onclick: (e) => { e.stopPropagation(); showBig(b); } }, icon("expand"), t("showBig"));
 const telBtn = (n) => h("a", { class: "btn", href: "tel:" + n.replace(/[^\d+]/g, "") }, icon("phone"), n);
-const amap = (q) => "https://uri.amap.com/search?keyword=" + encodeURIComponent(q);
-function addressBlock(name, addr, tels) {
-  return [
-    h("div", { class: "addr" }, addr),
-    h("div", { class: "btns" },
-      h("button", { class: "btn primary", onclick: () => driver(name, addr, tels) }, icon("car"), t("showDriver")),
-      h("a", { class: "btn", href: amap(addr), target: "_blank", rel: "noopener" }, icon("pin"), t("map")),
-      (tels || []).slice(0, 1).map(telBtn)),
-  ];
+// Overlays: the Android back button / iOS swipe-back closes them.
+function openOverlay(el, onClose) {
+  document.body.append(el);
+  history.pushState({ ov: 1 }, "");
+  const pop = () => { el.remove(); removeEventListener("popstate", pop); if (onClose) onClose(); };
+  addEventListener("popstate", pop);
+  return () => history.back();
 }
 function driver(name, addr, tels) {
-  const ov = h("div", { class: "ov", onclick: () => ov.remove() },
+  let close;
+  const ov = h("div", { class: "ov", onclick: () => close() },
     h("div", { class: "eyebrow" }, "请带我去这里 · Please take me here"),
     h("div", { class: "big" }, name),
     h("div", { class: "addr2" }, addr),
     (tels || []).length ? h("div", { class: "tel2 muted" }, "电话 ", tels.join(" / ")) : null,
     h("div", { class: "grow" }),
     h("button", { class: "btn block" }, t("close")));
-  document.body.append(ov);
+  close = openOverlay(ov);
+}
+function showBig(b) {
+  let close;
+  const row = (k, v) => h("div", { class: "bigref" }, h("div", { class: "k" }, k), h("div", { class: "v" }, v));
+  const ov = h("div", { class: "ov", onclick: () => close() },
+    h("div", { class: "eyebrow" }, "请查看我的订单 · Please check my booking"),
+    h("div", { class: "big", style: "font-size:1.45em" }, b.kind === "hotel" ? hotelName(b) : cleanTitle(b.title)),
+    (b.refs || []).map((r) => row(r.k, r.v)),
+    b.seats ? row("座位", b.seats) : null,
+    b.gate ? row("检票口", b.gate) : null,
+    h("div", { class: "grow" }),
+    h("button", { class: "btn block" }, t("close")));
+  close = openOverlay(ov);
+}
+function showShots(b) {
+  const box = h("div", { class: "shots" });
+  let close;
+  const ov = h("div", { class: "ov ovs" },
+    h("div", { class: "ovbar" }, h("div", { class: "grow", style: "min-width:0;font-weight:650" }, cleanTitle(tr(b.title))), h("button", { class: "btn", onclick: () => close() }, t("close"))),
+    box);
+  for (const pid of b.shots) {
+    const ph = h("div", { class: "shot-ph" }, t("loading"));
+    box.append(ph);
+    shotURL(pid).then((u) => { ph.replaceWith(h("img", { class: "shot", src: u, alt: t("shots") })); })
+      .catch((e) => { ph.textContent = e.message === "nokey" ? t("needCode") : t("shotOffline"); });
+  }
+  close = openOverlay(ov);
 }
 
 function timeline(iso, items, live) {
   const nm = nowMin(); let nextDone = false;
-  return h("ul", { class: "tl" }, items.map((it) => {
-    const c = clock(it.time), b = bookingFor(it, iso);
-    let cls = it.booking === "已订" ? "booked" : "";
+  const d = day(iso);
+  return h("ul", { class: "tl" }, items.map((it, idx) => {
+    const c = clock(it.time), b = bookingFor(it, iso), place = itemPlace(it), city = d ? itemCity(d, idx) : "";
+    let cls = (it.booking === "已订" ? "booked " : "") + "k-" + itemKind(it);
     if (live && c != null) {
       if (c + 45 < nm) cls += " past";
       else if (!nextDone) { cls += " isnext"; nextDone = true; }
@@ -503,11 +727,12 @@ function timeline(iso, items, live) {
       h("div", { class: "bd" },
         h("div", { class: "ti" }, cleanTitle(tr(it.title)), " ", it.booking === "已订" ? pillStatus("已订") : it.booking ? h("span", { class: "pill p-warn" }, tr(it.booking)) : null),
         b && b.refs ? h("div", { class: "codes" }, b.refs.map((r) => codeChip(tr(r.k), r.v)), b.gate ? codeChip(t("gate"), b.gate) : null) : null,
+        b && ((b.shots || []).length || (b.refs || []).length) ? h("div", { class: "btns", style: "margin-top:8px" }, (b.shots || []).length ? shotBtn(b) : null, (b.refs || []).length ? bigBtn(b) : null) : null,
         it.detail ? h("div", { class: "de" }, rich(tr(it.detail))) : null,
         warnNotes.map((n) => h("div", { class: "nt warn" }, rich(tr(n)))),
         otherNotes.map((n) => h("div", { class: "nt" }, rich(tr(n)))),
         hasMore ? h("div", { class: "more" }, t("expand") + " ›") : null,
-        !/→|->/.test(it.title) && it.title.length < 40 ? h("div", { class: "acts" }, h("a", { class: "btn", href: amap(cleanTitle(it.title).replace(/[（(].*$/, "")), target: "_blank", rel: "noopener" }, icon("pin"), t("map"))) : null));
+        place && cityKey(city) !== "transit" ? h("div", { class: "acts" }, mapBtn(place, city)) : null));
     return li;
   }));
 }
@@ -547,8 +772,10 @@ function viewToday() {
   out.push(h("div", { class: "hero" },
     h("div", { class: "eyebrow" }, t("dayN", { n, t: total })),
     h("div", { class: "h1" }, fmtDate(iso)),
-    d.city ? h("div", { class: "route" }, h("span", { class: "chip" }, icon("pin"), tr(d.city))) : null));
+    d.city ? h("div", { class: "route" }, h("span", { class: "chip city", style: cityStyle(d.city) }, icon("pin"), tr(d.city))) : null));
 
+  for (const b of DATA.bookings.filter((x) => live(x) && x.kind === "hotel" && x.dates.length && checkoutOf(x) === iso))
+    out.push(h("div", { class: "banner info" }, icon("out"), h("div", {}, h("b", {}, t("checkoutToday") + " · " + hotelLabel(b)), b.checkin ? h("div", { class: "small" }, tr(b.checkin)) : null)));
   const od = overdueTodos();
   if (od.length && PREFS.alerts) out.push(h("a", { class: "banner danger", href: "#todo", style: "text-decoration:none" }, icon("alert"), h("div", { class: "grow" }, h("b", {}, t("overdueN", { n: od.length }))),
     h("button", { "aria-label": t("close"), style: "background:none;border:0;color:inherit;padding:0 2px;font-size:1.2em;line-height:1", onclick: (e) => { e.preventDefault(); e.stopPropagation(); PREFS.alerts = false; savePrefs(); toast(t("alertsOff")); render(); } }, "×")));
@@ -565,6 +792,7 @@ function viewToday() {
       h("div", { class: "row" }, h("div", { class: "big-time" }, nx.time.match(/\d{1,2}:\d{2}/)[0]), h("div", { class: "grow" }), h("div", { class: "when" }, mins > 0 ? untilText(mins) : t("nowOn"))),
       h("div", { class: "t" }, cleanTitle(tr(nx.title))),
       b && b.refs ? h("div", { class: "codes" }, b.refs.map((r) => codeChip(tr(r.k), r.v)), b.gate ? codeChip(t("gate"), b.gate) : null, b.seats ? codeChip(t("seats"), tr(b.seats)) : null) : null,
+      b ? h("div", { class: "btns" }, (b.shots || []).length ? shotBtn(b) : null, (b.refs || []).length ? bigBtn(b) : null) : null,
       nx.detail ? h("div", { class: "small muted clamp", style: "margin-top:8px", onclick: (e) => e.currentTarget.classList.toggle("clamp") }, rich(tr(nx.detail))) : null));
   }
 
@@ -588,10 +816,11 @@ function tonightCard(iso, d) {
   if (!hb && !(d && d.hotel)) return null;
   const out = [sec(t("tonight"))];
   if (hb) {
-    out.push(h("div", { class: "card tk ok" },
+    out.push(h("div", { class: "card tk k-hotel" },
       h("div", { class: "top" }, h("div", { class: "ic" }, icon("hotel")), h("div", { class: "grow" }, h("div", { class: "ti" }, hotelLabel(hb)), hb.checkin ? h("div", { class: "when" }, tr(hb.checkin)) : null)),
       (hb.refs || []).length ? h("div", { class: "codes" }, hb.refs.map((r) => codeChip(tr(r.k), r.v))) : null,
-      hb.address ? addressBlock(hotelName(hb), hb.address, hb.tel) : null,
+      hb.address ? h("div", { class: "addr" }, hb.address) : null,
+      actions(hb),
       d && d.hotel && d.hotel.note ? h("div", { class: "note small muted", style: "margin-top:10px" }, rich(tr(d.hotel.note))) : null));
   } else out.push(h("div", { class: "card" }, h("div", { class: "ti" }, cleanTitle(tr(d.hotel.name))), d.hotel.note ? h("div", { class: "small muted" }, rich(tr(d.hotel.note))) : null));
   return out;
@@ -622,7 +851,7 @@ function viewTrip() {
     h("div", { class: "dlist" }, DATA.days.map((d) => {
       const hb = hotelOn(d.date);
       const hl = d.items.filter((it) => !/^(午餐|晚餐|早餐)/.test(it.time)).slice(0, 3).map((it) => cleanTitle(tr(it.title)).replace(/（.*?）|\(.*?\)/g, "")).join(" · ");
-      return h("a", { class: "card day" + (d.date === iso ? " today" : d.date < iso ? " past" : ""), href: "#day/" + d.date },
+      return h("a", { class: "card day" + (d.date === iso ? " today" : d.date < iso ? " past" : ""), href: "#day/" + d.date, style: cityStyle(d.city) },
         h("div", { class: "dt" }, h("div", { class: "d" }, dateOf(d.date).getDate()), h("div", { class: "w" }, (L() ? MO[dateOf(d.date).getMonth()] + " " : "") + WD[L()][dateOf(d.date).getDay()])),
         h("div", { style: "min-width:0" }, h("div", { class: "ct" }, tr(d.city)), h("div", { class: "hl" }, hl), hb ? h("div", { class: "hotel" }, "⌂ " + hotelLabel(hb)) : null),
         h("div", { class: "chev" }, icon("right")));
@@ -635,7 +864,7 @@ function viewDay(iso) {
   if (!d) return [h("a", { class: "back", href: "#trip" }, icon("left"), t("back")), h("div", { class: "empty" }, t("nothing"))];
   const i = DATA.days.indexOf(d), prev = DATA.days[i - 1], next = DATA.days[i + 1], isToday = iso === todayIso();
   const out = [h("a", { class: "back", href: "#trip" }, icon("left"), t("trip")),
-    h("div", { class: "hero" }, h("div", { class: "eyebrow" }, t("dayN", { n: dayDiff(tripStart(), iso) + 1, t: dayDiff(tripStart(), tripEnd()) + 1 })), h("div", { class: "h1" }, fmtDate(iso)), h("div", { class: "route" }, h("span", { class: "chip" }, icon("pin"), tr(d.city))))];
+    h("div", { class: "hero" }, h("div", { class: "eyebrow" }, t("dayN", { n: dayDiff(tripStart(), iso) + 1, t: dayDiff(tripStart(), tripEnd()) + 1 })), h("div", { class: "h1" }, fmtDate(iso)), h("div", { class: "route" }, h("span", { class: "chip city", style: cityStyle(d.city) }, icon("pin"), tr(d.city))))];
   const tks = ticketsOn(iso);
   out.push(sec(t("schedule")));
   out.push(d.items.length ? h("div", { class: "card" }, timeline(iso, d.items, isToday)) : h("div", { class: "card empty" }, t("nothing")));
@@ -729,13 +958,15 @@ function viewMore(sub) {
       h("div", { class: "set" }, h("div", { class: "lb" }, t("language")), h("div", { class: "opt" }, opt("lang", "zh", "中文"), opt("lang", "en", "English"))),
       h("div", { class: "set" }, h("div", { class: "lb" }, t("theme")), h("div", { class: "opt" }, opt("theme", "dark", t("dark")), opt("theme", "auto", t("auto")), opt("theme", "light", t("light")))),
       h("div", { class: "set" }, h("div", { class: "lb" }, t("textSize")), h("div", { class: "opt" }, opt("big", false, t("normal")), opt("big", true, t("large")))),
+      h("div", { class: "set" }, h("div", { class: "lb" }, t("mapApp")), h("div", { class: "opt" }, opt("map", "amap", L() ? "Amap (Gaode)" : "高德地图"), opt("map", "baidu", L() ? "Baidu Maps" : "百度地图"))),
       h("div", { class: "set" }, h("div", { class: "lb" }, t("overdueAlerts")), h("div", { class: "opt" }, opt("alerts", true, t("on")), opt("alerts", false, t("off"))))),
     sec(t("data")),
     h("div", { class: "card list" },
       h("div", { class: "set" },
         h("div", { class: "row" }, h("div", { class: "grow" }, t("version")), h("span", { class: "ver" }, DATA.hash || "—")),
         h("div", { class: "small muted", style: "margin-top:4px" }, t("generated") + " " + (DATA.generated_at || "").replace("T", " ").slice(0, 16)),
-        h("div", { class: "tiny faint", style: "margin-top:6px" }, t("sameVer"))),
+        h("div", { class: "tiny faint", style: "margin-top:6px" }, t("sameVer")),
+        SHOT_STATUS.t ? h("div", { class: "small", style: "margin-top:8px;color:" + (SHOT_STATUS.n === SHOT_STATUS.t ? "var(--ok)" : "var(--warn)") }, t("shotsSaved", SHOT_STATUS)) : null),
       h("button", { class: "lrow", onclick: () => checkUpdate(true) }, icon("refresh"), h("span", { class: "grow" }, t("checkUpdate"))),
       h("label", { class: "lrow", style: "position:relative" }, icon("clip"), h("span", { class: "grow" }, t("importFile")), h("input", { type: "file", class: "vh", onchange: (e) => importFile(e.target) }))),
     h("div", { class: "btns", style: "margin-top:18px" }, h("button", { class: "btn", style: "color:var(--danger)", onclick: () => { if (confirm(t("lockConfirm"))) { S.del("data"); S.del("key"); S.del("checks"); location.hash = ""; location.reload(); } } }, t("lock"))),
@@ -780,6 +1011,60 @@ async function decrypt(env, code) {
   const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(env.iv) }, key, b64(env.ct));
   return JSON.parse(new TextDecoder().decode(pt));
 }
+const hexBytes = (x) => new Uint8Array(x.match(/../g).map((v) => parseInt(v, 16)));
+let shotKeyP = null, shotKeyId = "";
+function shotKey() {
+  const id = KEY + "|" + DATA.shots_salt;
+  if (id !== shotKeyId) {
+    shotKeyId = id;
+    shotKeyP = crypto.subtle.importKey("raw", new TextEncoder().encode(normCode(KEY)), "PBKDF2", false, ["deriveKey"])
+      .then((base) => crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: hexBytes(DATA.shots_salt), iterations: DATA.shots_iter || 300000 }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]));
+  }
+  return shotKeyP;
+}
+const SHOTS_CACHE = "trip-shots";
+const openShots = () => (window.caches ? caches.open(SHOTS_CACHE).catch(() => null) : Promise.resolve(null));
+async function shotBytes(pid) {
+  const url = "s/" + pid + ".enc", c = await openShots();
+  let r = c && (await c.match(url));
+  if (!r) {
+    try { r = await fetch(url); } catch (e) { throw new Error("offline"); }
+    if (!r.ok) throw new Error("offline");
+    if (c) await c.put(url, r.clone()).catch(() => {});
+  }
+  return r.arrayBuffer();
+}
+async function shotURL(pid) {
+  if (!KEY || !DATA.shots_salt) throw new Error("nokey");
+  const buf = await shotBytes(pid);
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(buf, 0, 12) }, await shotKey(), new Uint8Array(buf, 12));
+  // data: URL built by hand: no blob: or FileReader, which some offline WebViews treat as a network load
+  const u8 = new Uint8Array(pt); let bin = "";
+  for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+  return "data:image/jpeg;base64," + btoa(bin);
+}
+// Keep every screenshot (still encrypted) on the phone so they open offline in China.
+const SHOT_STATUS = { n: 0, t: 0 };
+let prefetching = false;
+async function prefetchShots() {
+  if (!DATA || prefetching) return;
+  const want = [...new Set(DATA.bookings.flatMap((b) => b.shots || []))].map((p) => "s/" + p + ".enc");
+  SHOT_STATUS.t = want.length;
+  const c = await openShots();
+  if (!c) return;
+  prefetching = true;
+  try {
+    const keep = new Set(want.map((u) => new URL(u, location.href).pathname));
+    for (const req of await c.keys()) if (!keep.has(new URL(req.url).pathname)) await c.delete(req);
+    let n = 0;
+    for (const u of want) {
+      if (!(await c.match(u))) { try { const r = await fetch(u); if (!r.ok) continue; await c.put(u, r); } catch (e) { continue; } }
+      n++;
+    }
+    SHOT_STATUS.n = n;
+  } finally { prefetching = false; }
+  if (location.hash === "#more") render();
+}
 function valid(d) { return d && Array.isArray(d.days) && d.days.length && Array.isArray(d.bookings) && Array.isArray(d.todos) && d.hash; }
 async function fetchData(code) {
   let env;
@@ -814,6 +1099,7 @@ function diffSummary(a, b) {
 function setData(d, announce) {
   const old = DATA;
   DATA = d; S.set("data", d);
+  prefetchShots();
   if (announce && old && old.hash !== d.hash) toast(t("updated", { s: diffSummary(old, d) }));
 }
 let checking = false;
@@ -888,7 +1174,7 @@ applyPrefs();
 if (!valid(DATA)) DATA = null;
 render();
 if (KEY && !DATA) fetchData(KEY).then((d) => { setData(d, false); render(); }).catch(() => {});
-else checkUpdate(false);
+else { checkUpdate(false); prefetchShots(); }
 setInterval(() => { if (DATA && document.visibilityState === "visible" && ["", "#", "#today"].includes(location.hash) && !document.querySelector(".tl li.open, .next .small:not(.clamp), .ov")) render(); }, 60000);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
