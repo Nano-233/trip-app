@@ -433,7 +433,7 @@ const UI = {
   upNext: ["接下来", "Up next"], nowOn: ["进行中", "Happening now"], inMin: ["{n} 分钟后", "in {n} min"], inHM: ["{h} 小时 {m} 分后", "in {h} h {m} min"],
   todayTickets: ["今天要用的票", "Today's tickets"], schedule: ["安排", "Schedule"], todayTodos: ["今天的待办", "To-dos today"],
   tonight: ["今晚住", "Tonight"], tipsToday: ["今日提示", "Tips for today"], tips: ["提示与注意", "Tips"], contacts: ["电话", "Phone numbers"],
-  overdue: ["逾期", "Overdue"], upcoming: ["接下来", "Upcoming"], done: ["已完成", "Done"], all: ["全部", "All"], open: ["未完成", "Open"],
+  overdue: ["逾期", "Overdue"], upcoming: ["接下来", "Upcoming"], done: ["已完成", "Done"], donePast: ["已完成/已过", "Done / past"], all: ["全部", "All"], open: ["未完成", "Open"],
   toBook: ["待订", "To book"], past: ["已过", "Past"], docs: ["证件", "Documents"],
   showDriver: ["给司机看", "Show driver"], takeMe: ["请带我去这里", "Please take me here"], map: ["地图", "Map"], call: ["拨打", "Call"], close: ["关闭", "Close"],
   copied: ["已复制", "Copied"], copyFail: ["复制失败，长按选择", "Couldn't copy — long-press to select"],
@@ -926,12 +926,14 @@ function viewWallet() {
   const all = DATA.bookings.slice().sort((a, b) => (first(a) < first(b) ? -1 : first(a) > first(b) ? 1 : 0));
   const isPast = (b) => b.dates.length && b.dates[b.dates.length - 1] < iso;
   const groups = {
-    up: all.filter((b) => live(b) && !isPast(b) && b.kind !== "doc"),
+    // upcoming + past = all (documents count as upcoming; cancelled ones count as past)
+    up: all.filter((b) => live(b) && !isPast(b)),
     book: all.filter((b) => b.status === "未订" && !isPast(b)),
+    past: all.filter((b) => !live(b) || isPast(b)),
     all,
   };
   const f = groups[PREFS.wallet] ? PREFS.wallet : "up";
-  const labels = { up: t("upcoming"), book: t("toBook"), all: t("all") };
+  const labels = { up: t("upcoming"), book: t("toBook"), past: t("past"), all: t("all") };
   const out = [h("div", { class: "hero" }, h("div", { class: "h1" }, t("wallet")))];
   out.push(h("div", { class: "seg" }, Object.keys(groups).map((k) => h("button", { class: f === k ? "on" : "", onclick: () => { PREFS.wallet = k; savePrefs(); render(); } }, labels[k], h("span", { class: "n" }, groups[k].length)))));
   const list = groups[f];
@@ -952,9 +954,9 @@ function viewTodo() {
     open: all.filter((x) => !isDone(x) && !lapsed(x)),
     over: overdueTodos(),
     today: all.filter((x) => x.date === iso),
-    done: all.filter((x) => isDone(x)),
+    done: all.filter((x) => isDone(x) || lapsed(x)), // open + done = all: past "on the day" items count as done
   };
-  const labels = { open: t("open"), over: t("overdue"), today: t("today"), done: t("done") };
+  const labels = { open: t("open"), over: t("overdue"), today: t("today"), done: t("donePast") };
   const f = groups[PREFS.todo] ? PREFS.todo : "open";
   const out = [h("div", { class: "hero" }, h("div", { class: "h1" }, t("todo")))];
   out.push(h("div", { class: "seg" }, Object.keys(groups).map((k) => h("button", { class: f === k ? "on" : "", onclick: () => { PREFS.todo = k; savePrefs(); render(); } }, labels[k], h("span", { class: "n" }, groups[k].length)))));
