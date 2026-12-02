@@ -298,6 +298,9 @@ a { color: var(--accent); }
 .seg::-webkit-scrollbar { display: none; }
 .seg button { flex: none; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font-weight: 600; font-size: .88em; }
 .seg button.on { background: var(--text); color: var(--bg); border-color: transparent; }
+.seg button svg { width: 15px; height: 15px; vertical-align: -2px; }
+.seg button.cityseg.on { background: var(--c1); color: var(--bg); }
+.tk .note svg { width: 14px; height: 14px; vertical-align: -2px; }
 .seg .n { opacity: .6; margin-left: 4px; font-variant-numeric: tabular-nums; }
 
 /* ticket card */
@@ -435,6 +438,9 @@ const UI = {
   upNext: ["接下来", "Up next"], nowOn: ["进行中", "Happening now"], inMin: ["{n} 分钟后", "in {n} min"], inHM: ["{h} 小时 {m} 分后", "in {h} h {m} min"],
   todayTickets: ["今天要用的票", "Today's tickets"], schedule: ["安排", "Schedule"], todayTodos: ["今天的待办", "To-dos today"],
   tonight: ["今晚住", "Tonight"], tipsToday: ["今日提示", "Tips for today"], tips: ["提示与注意", "Tips"], contacts: ["电话", "Phone numbers"],
+  picks: ["小众宝藏", "Local picks"], picksToday: ["顺路可以去", "Local picks for this day"], allPicksIn: ["{c}的全部宝藏", "All picks in {c}"],
+  pFood: ["吃", "Food"], pDo: ["玩", "Things to do"], pPhoto: ["拍照", "Photo spots"], pShop: ["买", "Shopping"],
+  winterWarn: ["冬天看天气再去", "Winter: weather permitting"], effortHi: ["比较累", "Tiring"], cityAll: ["全部城市", "All cities"],
   packing: ["打包清单", "Packing list"], checkoutCheck: ["退房检查", "Check-out checklist"], restart: ["清空重来", "Start over"],
   overdue: ["逾期", "Overdue"], upcoming: ["接下来", "Upcoming"], done: ["已完成", "Done"], donePast: ["已完成/已过", "Done / past"], all: ["全部", "All"], open: ["未完成", "Open"],
   toBook: ["待订", "To book"], past: ["已过", "Past"], docs: ["证件", "Documents"],
@@ -513,6 +519,10 @@ const ICONS = {
   expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   out: '<path d="M14 4h6v16h-6M10 8l-4 4 4 4M6 12h10"/>',
   bag: '<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  food: '<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 3c-1 1.5 1 2.5 0 4M13 3c-1 1.5 1 2.5 0 4"/>',
+  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
 };
 function icon(name) {
   const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -852,6 +862,7 @@ function viewToday() {
   out.push(tonightCard(iso, d));
   const tips = (DATA.tips || []).filter((x) => x.date === iso);
   if (tips.length) { out.push(sec(t("tipsToday"))); out.push(h("div", { class: "card", style: "padding-top:2px;padding-bottom:2px" }, tips.map((x) => h("div", { class: "tip" }, h("div", {}, rich(tr(x.text))))))); }
+  out.push(dayPicks(iso, d));
   return out;
 }
 
@@ -928,6 +939,7 @@ function viewDay(iso) {
   out.push(tonightCard(iso, d));
   const tips = (DATA.tips || []).filter((x) => x.date === iso);
   if (tips.length) { out.push(sec(t("tipsToday"))); out.push(h("div", { class: "card", style: "padding-top:2px;padding-bottom:2px" }, tips.map((x) => h("div", { class: "tip" }, h("div", {}, rich(tr(x.text))))))); }
+  out.push(dayPicks(iso, d));
   out.push(h("div", { class: "daynav" },
     prev ? h("a", { class: "btn", href: "#day/" + prev.date }, icon("left"), shortDate(prev.date)) : h("span", {}),
     next ? h("a", { class: "btn", href: "#day/" + next.date }, shortDate(next.date), icon("right")) : h("span", {})));
@@ -989,6 +1001,61 @@ function viewTodo() {
   return out;
 }
 
+// Local picks: hand-picked spots from the planning notes, filterable by city and activity.
+const PICK_GROUPS = [["food", "pFood", "food", "hotel"], ["do", "pDo", "flag", "bus"], ["photo", "pPhoto", "camera", "flight"], ["shop", "pShop", "bag", "ticket"]];
+const pg = (g) => PICK_GROUPS.find((x) => x[0] === g) || PICK_GROUPS[1];
+const pickQuery = (x) => x.name.split(/\s*[\/／+]\s*|（|\(| — | - /)[0].trim();
+const pickCity = (x) => x.city.split("/")[0];
+function pickCard(x) {
+  const [, , ic, kind] = pg(x.group);
+  const meta = [tr(x.type), x.cost && tr(x.cost), x.fits && tr(x.fits)].filter(Boolean).join(" · ");
+  return h("div", { class: "card tk k-" + kind },
+    h("div", { class: "top" }, h("div", { class: "ic" }, icon(ic)),
+      h("div", { class: "grow" }, h("div", { class: "ti" }, tr(x.name)), h("div", { class: "when" }, meta))),
+    x.why ? h("div", { class: "how", style: "color:var(--text)" }, rich(tr(x.why))) : null,
+    x.area ? h("div", { class: "note" }, icon("pin"), " ", tr(x.area)) : null,
+    x.winter && x.winter !== "是" && x.winter !== "—" ? h("div", { class: "note warn" }, t("winterWarn") + (x.winter === "视天气" ? "" : " · " + tr(x.winter))) : null,
+    x.effort === "高" ? h("div", { class: "note warn" }, t("effortHi")) : null,
+    x.caveat ? h("div", { class: "note" + (x.caveat.includes("⚠") ? " warn" : "") }, rich(tr(x.caveat))) : null,
+    h("div", { class: "btns" },
+      mapBtn(pickQuery(x), pickCity(x)),
+      h("button", { class: "btn", onclick: () => driver(x.name, [x.area, pickCity(x)].filter(Boolean).join(" · "), []) }, icon("car"), t("showDriver"))));
+}
+// picks for one day: dated ones first; the link opens the full list for that city
+function dayPicks(iso, d) {
+  const all = DATA.picks || [];
+  if (!all.length) return null;
+  const dated = all.filter((x) => x.dates.includes(iso));
+  const key = cityKey(citiesOf(d && d.city).slice(-1)[0]);
+  const city = (all.find((x) => cityKey(x.city) === key) || {}).city;
+  if (!dated.length && !city) return null;
+  return [sec(t("picksToday"), dated.length || null),
+    dated.map(pickCard),
+    city ? h("div", { class: "btns" }, h("a", { class: "btn", href: "#more/picks", onclick: () => { PREFS.pcity = city; PREFS.pgroup = "all"; savePrefs(); } }, icon("star"), t("allPicksIn", { c: tr(city) }), icon("right"))) : null];
+}
+function viewPicks() {
+  const all = DATA.picks || [];
+  const cities = [...new Set(all.map((x) => x.city))];
+  const city = cities.includes(PREFS.pcity) ? PREFS.pcity : "all";
+  const inCity = all.filter((x) => city === "all" || x.city === city);
+  const g = PICK_GROUPS.some((x) => x[0] === PREFS.pgroup) ? PREFS.pgroup : "all";
+  const list = inCity.filter((x) => g === "all" || x.group === g);
+  const set = (k, v) => () => { PREFS[k] = v; savePrefs(); render(); };
+  const out = [h("a", { class: "back", href: "#more" }, icon("left"), t("more")), h("div", { class: "hero" }, h("div", { class: "h1" }, t("picks")))];
+  out.push(h("div", { class: "seg" },
+    h("button", { class: city === "all" ? "on" : "", onclick: set("pcity", "all") }, t("cityAll"), h("span", { class: "n" }, all.length)),
+    cities.map((c) => h("button", { class: (city === c ? "on " : "") + "cityseg", style: cityStyle(c), onclick: set("pcity", c) }, tr(c), h("span", { class: "n" }, all.filter((x) => x.city === c).length)))));
+  out.push(h("div", { class: "seg" },
+    h("button", { class: g === "all" ? "on" : "", onclick: set("pgroup", "all") }, t("all"), h("span", { class: "n" }, inCity.length)),
+    PICK_GROUPS.map(([k, lab, ic]) => h("button", { class: g === k ? "on" : "", onclick: set("pgroup", k) }, icon(ic), " ", t(lab), h("span", { class: "n" }, inCity.filter((x) => x.group === k).length)))));
+  if (!list.length) return out.concat(h("div", { class: "card empty" }, t("noneHere")));
+  let cur = null;
+  for (const x of list) {
+    if (city === "all" && x.city !== cur) { cur = x.city; out.push(h("div", { class: "group-h" }, h("span", { class: "chip city", style: cityStyle(x.city) }, tr(x.city)))); }
+    out.push(pickCard(x));
+  }
+  return out;
+}
 // Packing list: check marks live in CHECKS under "pack|<text>", per phone like the to-dos.
 const packId = (x) => "pack|" + x.text;
 const packDone = (x) => !!CHECKS[packId(x)];
@@ -1017,6 +1084,7 @@ function viewPacking() {
 }
 function viewMore(sub) {
   if (sub === "pack") return viewPacking();
+  if (sub === "picks") return viewPicks();
   if (sub === "tips") {
     const groups = {};
     for (const x of DATA.tips || []) { const g = x.group || (x.date ? fmtDate(x.date) : ""); (groups[g] = groups[g] || []).push(x); }
@@ -1034,6 +1102,7 @@ function viewMore(sub) {
   return [
     h("div", { class: "hero" }, h("div", { class: "h1" }, t("more"))),
     h("div", { class: "card list" },
+      (DATA.picks || []).length ? h("a", { class: "lrow", href: "#more/picks" }, icon("star"), h("span", { class: "grow" }, t("picks")), h("span", { class: "faint small" }, DATA.picks.length), icon("right")) : null,
       h("a", { class: "lrow", href: "#more/tips" }, icon("bulb"), h("span", { class: "grow" }, t("tips")), icon("right")),
       h("a", { class: "lrow", href: "#more/contacts" }, icon("phone"), h("span", { class: "grow" }, t("contacts")), icon("right")),
       (DATA.packing || []).length ? h("a", { class: "lrow", href: "#more/pack" }, icon("bag"), h("span", { class: "grow" }, t("packing")), h("span", { class: "faint small" }, packCount().n + "/" + packCount().t), icon("right")) : null),
