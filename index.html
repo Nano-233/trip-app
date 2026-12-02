@@ -404,6 +404,8 @@ nav.tabs .dot { position: absolute; top: 2px; left: calc(50% + 8px); min-width: 
 .tip::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: .6em; }
 .ver { font: 600 .9em ui-monospace, Menlo, Consolas, monospace; color: var(--accent); }
 .clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.bar { height: 8px; border-radius: 4px; background: var(--card2); overflow: hidden; }
+.bar > div { height: 100%; background: var(--k-hotel); border-radius: 4px; transition: width .2s; }
 .hidden { display: none !important; }
 .vh { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -433,6 +435,7 @@ const UI = {
   upNext: ["接下来", "Up next"], nowOn: ["进行中", "Happening now"], inMin: ["{n} 分钟后", "in {n} min"], inHM: ["{h} 小时 {m} 分后", "in {h} h {m} min"],
   todayTickets: ["今天要用的票", "Today's tickets"], schedule: ["安排", "Schedule"], todayTodos: ["今天的待办", "To-dos today"],
   tonight: ["今晚住", "Tonight"], tipsToday: ["今日提示", "Tips for today"], tips: ["提示与注意", "Tips"], contacts: ["电话", "Phone numbers"],
+  packing: ["打包清单", "Packing list"], checkoutCheck: ["退房检查", "Check-out checklist"], restart: ["清空重来", "Start over"],
   overdue: ["逾期", "Overdue"], upcoming: ["接下来", "Upcoming"], done: ["已完成", "Done"], donePast: ["已完成/已过", "Done / past"], all: ["全部", "All"], open: ["未完成", "Open"],
   toBook: ["待订", "To book"], past: ["已过", "Past"], docs: ["证件", "Documents"],
   showDriver: ["给司机看", "Show driver"], takeMe: ["请带我去这里", "Please take me here"], map: ["地图", "Map"], call: ["拨打", "Call"], close: ["关闭", "Close"],
@@ -509,6 +512,7 @@ const ICONS = {
   image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
   expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   out: '<path d="M14 4h6v16h-6M10 8l-4 4 4 4M6 12h10"/>',
+  bag: '<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
 };
 function icon(name) {
   const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -815,7 +819,7 @@ function viewToday() {
     d.city ? h("div", { class: "route" }, h("span", { class: "chip city", style: cityStyle(d.city) }, icon("pin"), tr(d.city))) : null));
 
   for (const b of DATA.bookings.filter((x) => live(x) && x.kind === "hotel" && x.dates.length && checkoutOf(x) === iso))
-    out.push(h("div", { class: "banner info" }, icon("out"), h("div", {}, h("b", {}, t("checkoutToday") + " · " + hotelLabel(b)), b.checkin ? h("div", { class: "small" }, tr(b.checkin)) : null)));
+    out.push(h("a", { class: "banner info", href: "#more/pack", style: "text-decoration:none" }, icon("out"), h("div", { class: "grow" }, h("b", {}, t("checkoutToday") + " · " + hotelLabel(b)), b.checkin ? h("div", { class: "small" }, tr(b.checkin)) : null, (DATA.packing || []).length ? h("div", { class: "small", style: "margin-top:4px;font-weight:650" }, t("checkoutCheck") + " ›") : null)));
   const od = overdueTodos();
   if (od.length && PREFS.alerts) out.push(h("a", { class: "banner danger", href: "#todo", style: "text-decoration:none" }, icon("alert"), h("div", { class: "grow" }, h("b", {}, t("overdueN", { n: od.length }))),
     h("button", { "aria-label": t("close"), style: "background:none;border:0;color:inherit;padding:0 2px;font-size:1.2em;line-height:1", onclick: (e) => { e.preventDefault(); e.stopPropagation(); PREFS.alerts = false; savePrefs(); toast(t("alertsOff")); render(); } }, "×")));
@@ -873,13 +877,23 @@ function viewPreTrip(iso, start) {
     h("div", { class: "h1" }, n === 1 ? t("tomorrowGo") : t("daysToGo", { n })),
     h("div", { class: "sub" }, fmtDate(start) + " → " + fmtDate(tripEnd())),
     h("div", { class: "route" }, [...new Set(DATA.days.map((d) => tr(d.city).split(/→|->|\//).map((s) => s.replace(/\s*[（(].*?[)）]/g, "").trim())).flat())].slice(0, 9).map((c) => h("span", { class: "chip" }, c)))));
-  out.push(deadlineBanners(24 * 14));
+  out.push(deadlineBanners(24 * 7));
   const first = DATA.bookings.filter((b) => live(b) && b.dates.length && b.kind !== "doc").sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : a.dates[0] > b.dates[0] ? 1 : 0))[0];
   if (first) { out.push(sec(t("firstLeg"))); out.push(ticketCard(first, { compact: true })); }
   const pre = DATA.todos.filter((x) => x.date <= addDays(start, 2) && !lapsed(x)).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
   const open = pre.filter((x) => !isDone(x));
   out.push(sec(t("beforeTrip"), open.length + "/" + pre.length));
   out.push(h("div", { class: "card", style: "padding-top:2px;padding-bottom:2px" }, open.length ? open.map((x) => todoRow(x, true)) : h("div", { class: "empty" }, t("allClear"))));
+  if ((DATA.packing || []).length) {
+    const c = packCount();
+    out.push(sec(t("packing"), c.n + "/" + c.t));
+    out.push(h("a", { class: "card row", href: "#more/pack", style: "text-decoration:none;color:inherit" },
+      h("div", { class: "ic", style: "width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--k-hotel-soft);color:var(--k-hotel)" }, icon("bag")),
+      h("div", { class: "grow" },
+        h("div", { class: "bar" }, h("div", { style: "width:" + Math.round((100 * c.n) / Math.max(c.t, 1)) + "%" })),
+        h("div", { class: "small muted", style: "margin-top:6px" }, c.n === c.t ? t("allClear") : tr((DATA.packing.find((x) => !packDone(x)) || {}).text))),
+      icon("right")));
+  }
   out.push(h("div", { class: "btns" }, h("a", { class: "btn", href: "#day/" + start }, t("preview"), icon("right"))));
   return out;
 }
@@ -975,7 +989,34 @@ function viewTodo() {
   return out;
 }
 
+// Packing list: check marks live in CHECKS under "pack|<text>", per phone like the to-dos.
+const packId = (x) => "pack|" + x.text;
+const packDone = (x) => !!CHECKS[packId(x)];
+const packCount = () => { const xs = DATA.packing || []; return { n: xs.filter(packDone).length, t: xs.length }; };
+function packRow(x) {
+  const row = h("label", { class: "todo" + (packDone(x) ? " done" : "") },
+    h("input", { type: "checkbox", checked: packDone(x), onchange: (e) => {
+      CHECKS[packId(x)] = e.target.checked; S.set("checks", CHECKS);
+      row.classList.toggle("done", e.target.checked);
+      if (navigator.vibrate) navigator.vibrate(10);
+      const c = packCount(), el = document.getElementById("packn"); if (el) el.textContent = c.n + "/" + c.t;
+    } }),
+    h("div", { class: "grow" }, h("div", { class: "tx" }, tr(x.text))));
+  return row;
+}
+function viewPacking() {
+  const groups = [];
+  for (const x of DATA.packing || []) { let g = groups.find((y) => y.name === x.group); if (!g) groups.push((g = { name: x.group, items: [], reset: x.reset })); g.items.push(x); }
+  const c = packCount();
+  return [h("a", { class: "back", href: "#more" }, icon("left"), t("more")),
+    h("div", { class: "hero" }, h("div", { class: "h1" }, t("packing")), h("div", { class: "sub" }, h("span", { id: "packn", class: "ver" }, c.n + "/" + c.t))),
+    groups.map((g) => [
+      h("div", { class: "group-h", style: "justify-content:space-between" }, h("span", {}, tr(g.name)),
+        g.reset ? h("button", { class: "btn", style: "padding:3px 10px;font-size:.95em", onclick: () => { g.items.forEach((x) => delete CHECKS[packId(x)]); S.set("checks", CHECKS); render(); } }, t("restart")) : null),
+      h("div", { class: "card", id: g.reset ? "checkout" : null, style: "padding-top:2px;padding-bottom:2px" }, g.items.map(packRow))])];
+}
 function viewMore(sub) {
+  if (sub === "pack") return viewPacking();
   if (sub === "tips") {
     const groups = {};
     for (const x of DATA.tips || []) { const g = x.group || (x.date ? fmtDate(x.date) : ""); (groups[g] = groups[g] || []).push(x); }
@@ -994,7 +1035,8 @@ function viewMore(sub) {
     h("div", { class: "hero" }, h("div", { class: "h1" }, t("more"))),
     h("div", { class: "card list" },
       h("a", { class: "lrow", href: "#more/tips" }, icon("bulb"), h("span", { class: "grow" }, t("tips")), icon("right")),
-      h("a", { class: "lrow", href: "#more/contacts" }, icon("phone"), h("span", { class: "grow" }, t("contacts")), icon("right"))),
+      h("a", { class: "lrow", href: "#more/contacts" }, icon("phone"), h("span", { class: "grow" }, t("contacts")), icon("right")),
+      (DATA.packing || []).length ? h("a", { class: "lrow", href: "#more/pack" }, icon("bag"), h("span", { class: "grow" }, t("packing")), h("span", { class: "faint small" }, packCount().n + "/" + packCount().t), icon("right")) : null),
     sec(t("settings")),
     h("div", { class: "card list" },
       h("div", { class: "set" }, h("div", { class: "lb" }, t("language")), h("div", { class: "opt" }, opt("lang", "zh", "中文"), opt("lang", "en", "English"))),
