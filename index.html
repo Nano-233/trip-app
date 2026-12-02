@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="zh" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trip</title>
+<meta name="theme-color" content="#0f1614">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trip">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root {
+  --bg: #0f1614; --bg2: #121b19; --card: #17211e; --card2: #1d2925; --line: #26332f;
+  --text: #e9e4d7; --muted: #9aa79f; --faint: #66736d;
+  --accent: #74c4b1; --accent-soft: rgba(116,196,177,.13); --on-accent: #0c1311;
+  --warn: #e8b562; --warn-soft: rgba(232,181,98,.12);
+  --danger: #ee8069; --danger-soft: rgba(238,128,105,.12);
+  --ok: #8fcf98; --ok-soft: rgba(143,207,152,.12);
+  --blue: #8db7e6; --blue-soft: rgba(141,183,230,.12);
+  --shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 6px 20px rgba(0,0,0,.25);
+  --r: 16px; --fs: 16px;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #e9e3d6; --bg2: #e2dbcc; --card: #f4efe4; --card2: #ece6d8; --line: #d6cdbb;
+  --text: #1d2a2a; --muted: #5f6c68; --faint: #8b948f;
+  --accent: #2c6d63; --accent-soft: rgba(44,109,99,.10); --on-accent: #f4efe4;
+  --warn: #9a6512; --warn-soft: rgba(196,140,40,.14);
+  --danger: #b4432c; --danger-soft: rgba(180,67,44,.10);
+  --ok: #2f7a3e; --ok-soft: rgba(47,122,62,.10);
+  --blue: #2f5f94; --blue-soft: rgba(47,95,148,.10);
+  --shadow: 0 1px 2px rgba(60,50,30,.08), 0 4px 14px rgba(60,50,30,.06);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme="auto"] {
+    --bg: #e9e3d6; --bg2: #e2dbcc; --card: #f4efe4; --card2: #ece6d8; --line: #d6cdbb;
+    --text: #1d2a2a; --muted: #5f6c68; --faint: #8b948f;
+    --accent: #2c6d63; --accent-soft: rgba(44,109,99,.10); --on-accent: #f4efe4;
+    --warn: #9a6512; --warn-soft: rgba(196,140,40,.14);
+    --danger: #b4432c; --danger-soft: rgba(180,67,44,.10);
+    --ok: #2f7a3e; --ok-soft: rgba(47,122,62,.10);
+    --blue: #2f5f94; --blue-soft: rgba(47,95,148,.10);
+    --shadow: 0 1px 2px rgba(60,50,30,.08), 0 4px 14px rgba(60,50,30,.06);
+    color-scheme: light;
+  }
+}
+:root.big { --fs: 18.5px; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 var(--fs)/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%; overflow-wrap: anywhere;
+}
+button, input, select { font: inherit; color: inherit; }
+svg { width: 1.15em; height: 1.15em; flex: none; }
+.chip svg { width: 13px; height: 13px; }
+button { cursor: pointer; }
+a { color: var(--accent); }
+.wrap { max-width: 640px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 96px); }
+
+/* header */
+.eyebrow { font-size: .78em; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.h1 { font-size: 1.75em; line-height: 1.2; font-weight: 700; margin: 4px 0 2px; letter-spacing: -.01em; }
+.sub { color: var(--muted); }
+.hero { margin: 6px 2px 18px; }
+.route { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: var(--card2); color: var(--muted); font-size: .82em; font-weight: 600; border: 1px solid var(--line); }
+
+/* section */
+.sec { margin: 26px 0 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.sec h2 { margin: 0; font-size: 1.02em; font-weight: 700; letter-spacing: .01em; }
+.sec .count { color: var(--faint); font-size: .85em; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 15px; box-shadow: var(--shadow); }
+.card + .card { margin-top: 10px; }
+.muted { color: var(--muted); }
+.faint { color: var(--faint); }
+.small { font-size: .86em; }
+.tiny { font-size: .76em; }
+.row { display: flex; align-items: center; gap: 10px; }
+.grow { flex: 1; min-width: 0; }
+.stack > * + * { margin-top: 8px; }
+
+/* pills */
+.pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .74em; font-weight: 700; letter-spacing: .02em; white-space: nowrap; vertical-align: 2px; }
+.p-ok { background: var(--ok-soft); color: var(--ok); }
+.p-warn { background: var(--warn-soft); color: var(--warn); }
+.p-danger { background: var(--danger-soft); color: var(--danger); }
+.p-blue { background: var(--blue-soft); color: var(--blue); }
+.p-mute { background: var(--card2); color: var(--muted); }
+
+/* up next */
+.next { background: linear-gradient(160deg, var(--accent-soft), transparent 70%), var(--card); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.next .when { color: var(--accent); font-weight: 700; font-size: .88em; letter-spacing: .02em; }
+.next .t { font-size: 1.25em; font-weight: 700; line-height: 1.3; margin: 4px 0 6px; }
+.big-time { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 2.1em; line-height: 1; letter-spacing: -.02em; }
+
+/* codes */
+.codes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.code { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 7px 12px 8px; border-radius: 12px; background: var(--card2); border: 1px solid var(--line); text-align: left; min-width: 0; max-width: 100%; }
+.code .k { font-size: .7em; color: var(--muted); font-weight: 600; letter-spacing: .03em; }
+.code .v { font: 600 1.08em/1.25 ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace; letter-spacing: .03em; overflow-wrap: anywhere; }
+.code:active { transform: scale(.97); background: var(--accent-soft); }
+.code .v::after { content: ""; display: inline-block; width: .8em; height: .8em; margin-left: 6px; vertical-align: -1px; opacity: .45;
+  background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15V5a2 2 0 0 1 2-2h10'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15V5a2 2 0 0 1 2-2h10'/%3E%3C/svg%3E") center/contain no-repeat; }
+.inl { font: 600 .95em ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--accent-soft); color: var(--accent); border: 0; border-radius: 6px; padding: 0 5px; }
+.tel { font-weight: 600; text-decoration: none; border-bottom: 1px dashed currentColor; }
+
+/* meta grid */
+.meta { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin-top: 10px; font-size: .9em; }
+.meta dt { color: var(--muted); }
+.meta dd { margin: 0; }
+
+/* timeline */
+.tl { list-style: none; margin: 0; padding: 0; position: relative; }
+.tl::before { content: ""; position: absolute; left: 75px; top: 10px; bottom: 10px; width: 2px; background: var(--line); border-radius: 2px; }
+.tl li { position: relative; display: grid; grid-template-columns: 62px 1fr; gap: 0 28px; padding: 10px 0; }
+.tl li::before { content: ""; position: absolute; left: 70px; top: 18px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--faint); }
+.tl li.booked::before { border-color: var(--ok); }
+.tl li.isnext::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+.tl li.past { opacity: .5; }
+.tl .tm { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; font-size: .88em; padding-top: 4px; color: var(--muted); line-height: 1.25; overflow-wrap: normal; word-break: keep-all; hyphens: auto; }
+.tl .tm.word { font-size: .72em; padding-top: 5px; letter-spacing: .01em; }
+.tl li.isnext .tm { color: var(--accent); }
+.tl .bd { min-width: 0; }
+.tl .ti { font-weight: 650; line-height: 1.35; }
+.tl .de { color: var(--muted); font-size: .9em; margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tl li.open .de { -webkit-line-clamp: unset; display: block; }
+.tl .nt { font-size: .86em; margin-top: 6px; padding: 6px 10px; border-radius: 10px; background: var(--card2); color: var(--muted); display: none; }
+.tl li.open .nt, .tl .nt.warn { display: block; }
+.tl .nt.warn { background: var(--warn-soft); color: var(--warn); }
+.tl .more { font-size: .78em; color: var(--faint); margin-top: 4px; font-weight: 600; }
+.tl li.open .more { display: none; }
+.tl .acts { display: none; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.tl li.open .acts { display: flex; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card2); font-weight: 600; font-size: .9em; text-decoration: none; color: var(--text); }
+.btn svg { width: 1.1em; height: 1.1em; }
+.btn.primary { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.btn.block { width: 100%; padding: 13px; font-size: 1em; }
+.btn:active { transform: scale(.97); }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+/* banners */
+.banner { display: flex; gap: 10px; align-items: flex-start; padding: 11px 13px; border-radius: 14px; font-size: .92em; margin-bottom: 8px; }
+.banner svg { flex: none; width: 1.2em; height: 1.2em; margin-top: 2px; }
+.banner.warn { background: var(--warn-soft); color: var(--warn); }
+.banner.danger { background: var(--danger-soft); color: var(--danger); }
+.banner.info { background: var(--accent-soft); color: var(--accent); }
+.banner b { color: inherit; }
+
+/* todos */
+.todo { display: flex; gap: 12px; align-items: flex-start; padding: 12px 2px; border-bottom: 1px solid var(--line); }
+.todo:last-child { border-bottom: 0; }
+.todo input { appearance: none; -webkit-appearance: none; flex: none; width: 26px; height: 26px; margin: 0; border-radius: 8px; border: 2px solid var(--faint); background: transparent; display: grid; place-items: center; transition: background .15s, border-color .15s; }
+.todo input:checked { background: var(--accent); border-color: var(--accent); }
+.todo input:checked::after { content: ""; width: 12px; height: 7px; border: 3px solid var(--on-accent); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px,-1px); }
+.todo .tx { font-weight: 550; line-height: 1.4; }
+.todo.done .tx { text-decoration: line-through; color: var(--faint); }
+.todo .mt { font-size: .8em; color: var(--muted); margin-top: 3px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.todo .no { font-size: .84em; color: var(--muted); margin-top: 4px; }
+.todo .no.warn { color: var(--warn); }
+.group-h { font-size: .8em; font-weight: 700; color: var(--muted); letter-spacing: .04em; margin: 18px 2px 4px; display: flex; gap: 8px; align-items: center; }
+.group-h.over { color: var(--danger); }
+
+/* segmented */
+.seg { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 4px -16px 12px; padding: 0 16px; }
+.seg::-webkit-scrollbar { display: none; }
+.seg button { flex: none; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font-weight: 600; font-size: .88em; }
+.seg button.on { background: var(--text); color: var(--bg); border-color: transparent; }
+.seg .n { opacity: .6; margin-left: 4px; font-variant-numeric: tabular-nums; }
+
+/* ticket card */
+.tk .top { display: flex; gap: 12px; align-items: flex-start; }
+.tk .ic { flex: none; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: var(--card2); color: var(--muted); }
+.tk .ic svg { width: 20px; height: 20px; }
+.tk.ok .ic { background: var(--ok-soft); color: var(--ok); }
+.tk.todo .ic { background: var(--warn-soft); color: var(--warn); }
+.tk .ti { font-weight: 650; line-height: 1.35; }
+.tk .when { font-size: .82em; color: var(--muted); margin-top: 2px; }
+.tk .how { font-size: .9em; color: var(--muted); margin-top: 8px; }
+.tk .note { font-size: .86em; margin-top: 6px; color: var(--muted); }
+.tk .note.warn { color: var(--warn); }
+.tk .file { font-size: .78em; color: var(--faint); margin-top: 8px; display: flex; gap: 6px; align-items: center; }
+.tk .file svg { width: 14px; height: 14px; flex: none; }
+.tk.past { opacity: .6; }
+.addr { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--card2); font-size: .95em; line-height: 1.45; }
+
+/* day list */
+.day { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; padding: 13px 14px; text-decoration: none; color: inherit; }
+.day .dt { text-align: center; line-height: 1.05; }
+.day .dt .d { font-size: 1.55em; font-weight: 750; font-variant-numeric: tabular-nums; }
+.day .dt .w { font-size: .72em; color: var(--muted); font-weight: 600; margin-top: 3px; }
+.day .ct { font-weight: 700; }
+.day .hl { font-size: .85em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.day .hotel { font-size: .78em; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.day.today { border-color: var(--accent); background: linear-gradient(90deg, var(--accent-soft), transparent 60%), var(--card); }
+.day.today .dt .d { color: var(--accent); }
+.day.past { opacity: .55; }
+.day .chev { color: var(--faint); }
+.dlist .card + .card { margin-top: 8px; }
+
+/* list rows (more) */
+.lrow { display: flex; align-items: center; gap: 12px; padding: 13px 15px; text-decoration: none; color: inherit; border-bottom: 1px solid var(--line); background: none; border-left: 0; border-right: 0; border-top: 0; width: 100%; text-align: left; }
+.lrow:last-child { border-bottom: 0; }
+.lrow svg { width: 20px; height: 20px; color: var(--muted); flex: none; }
+.list { padding: 0; overflow: hidden; }
+.opt { display: flex; gap: 6px; flex-wrap: wrap; }
+.opt button { padding: 6px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); font-size: .88em; font-weight: 600; color: var(--muted); }
+.opt button.on { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.set { padding: 13px 15px; border-bottom: 1px solid var(--line); }
+.set:last-child { border-bottom: 0; }
+.set .lb { font-weight: 600; margin-bottom: 8px; }
+
+/* nav */
+nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; justify-content: center; padding: 6px 6px calc(env(safe-area-inset-bottom) + 6px); background: var(--bg); background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--line); }
+nav.tabs .in { display: flex; width: 100%; max-width: 640px; }
+nav.tabs a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 0 3px; color: var(--faint); text-decoration: none; font-size: .68em; font-weight: 650; border-radius: 12px; position: relative; }
+nav.tabs a svg { width: 24px; height: 24px; }
+nav.tabs a.on { color: var(--accent); }
+nav.tabs .dot { position: absolute; top: 2px; left: calc(50% + 8px); min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--danger); color: #fff; font-size: 10px; line-height: 16px; text-align: center; white-space: nowrap; overflow-wrap: normal; }
+
+/* top bar for subpages */
+.back { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); text-decoration: none; font-weight: 600; margin: 0 0 10px -4px; padding: 4px; background: none; border: 0; }
+.back svg { width: 20px; height: 20px; }
+.daynav { display: flex; justify-content: space-between; gap: 8px; margin-top: 22px; }
+.daynav a { flex: 1; }
+
+/* overlay: show driver */
+.ov { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top) + 20px) 22px calc(env(safe-area-inset-bottom) + 20px); }
+.ov .big { font-size: 2.1em; font-weight: 750; line-height: 1.3; margin: 18px 0 14px; }
+.ov .addr2 { font-size: 1.5em; line-height: 1.45; font-weight: 600; }
+.ov .tel2 { font-size: 1.3em; margin-top: 16px; }
+
+/* toast */
+.toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 86px); transform: translateX(-50%) translateY(20px); opacity: 0; background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: .9em; transition: .2s; pointer-events: none; z-index: 60; max-width: calc(100% - 32px); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+.toast.show { opacity: 1; transform: translateX(-50%); }
+
+/* unlock */
+.unlock { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; }
+.unlock input { width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--card2); font: 600 1.25em ui-monospace, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; text-align: center; outline: none; }
+.unlock input:focus { border-color: var(--accent); }
+.logo { width: 64px; height: 64px; border-radius: 18px; margin-bottom: 18px; }
+.err { color: var(--danger); font-size: .9em; min-height: 1.5em; margin-top: 8px; }
+.empty { text-align: center; padding: 26px 10px; color: var(--muted); }
+.tip { display: flex; gap: 10px; padding: 11px 2px; border-bottom: 1px solid var(--line); font-size: .95em; }
+.tip:last-child { border-bottom: 0; }
+.tip::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: .6em; }
+.ver { font: 600 .9em ui-monospace, Menlo, Consolas, monospace; color: var(--accent); }
+.clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.hidden { display: none !important; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav class="tabs hidden" id="tabs"><div class="in"></div></nav>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* ------------------------------------------------------------------ storage */
+const S = {
+  get(k, d) { try { const v = localStorage.getItem("trip." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("trip." + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem("trip." + k); } catch (e) {} },
+};
+let DATA = S.get("data", null);
+let KEY = S.get("key", "");
+let CHECKS = S.get("checks", {});
+const PREFS = Object.assign({ lang: (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en", theme: "dark", big: false, wallet: "up", todo: "open" }, S.get("prefs", {}));
+const savePrefs = () => S.set("prefs", PREFS);
+
+/* ------------------------------------------------------------------ i18n */
+const UI = {
+  today: ["今天", "Today"], trip: ["行程", "Trip"], wallet: ["票夹", "Tickets"], todo: ["待办", "To-do"], more: ["更多", "More"],
+  upNext: ["接下来", "Up next"], nowOn: ["进行中", "Happening now"], inMin: ["{n} 分钟后", "in {n} min"], inHM: ["{h} 小时 {m} 分后", "in {h} h {m} min"],
+  todayTickets: ["今天要用的票", "Today's tickets"], schedule: ["安排", "Schedule"], todayTodos: ["今天的待办", "To-dos today"],
+  tonight: ["今晚住", "Tonight"], tipsToday: ["今日提示", "Tips for today"], tips: ["提示与注意", "Tips"], contacts: ["电话", "Phone numbers"],
+  overdue: ["逾期", "Overdue"], upcoming: ["接下来", "Upcoming"], done: ["已完成", "Done"], all: ["全部", "All"], open: ["未完成", "Open"],
+  toBook: ["待订", "To book"], past: ["已过", "Past"], docs: ["证件", "Documents"],
+  showDriver: ["给司机看", "Show driver"], takeMe: ["请带我去这里", "Please take me here"], map: ["地图", "Map"], call: ["拨打", "Call"], close: ["关闭", "Close"],
+  copied: ["已复制", "Copied"], copyFail: ["复制失败，长按选择", "Couldn't copy — long-press to select"],
+  daysToGo: ["还有 {n} 天出发", "{n} days to go"], tomorrowGo: ["明天出发", "We leave tomorrow"], beforeTrip: ["出发前要做", "Before we go"], firstLeg: ["第一程", "First leg"],
+  dayN: ["第 {n} 天 / 共 {t} 天", "Day {n} of {t}"], preview: ["预览第一天", "Preview day 1"], tripOver: ["旅行结束啦", "Trip complete"],
+  deadlines: ["截止提醒", "Deadlines"], untilDl: ["还剩 {t}", "{t} left"],
+  settings: ["设置", "Settings"], language: ["语言", "Language"], theme: ["主题", "Theme"], dark: ["深色", "Dark"], light: ["浅色", "Light"], auto: ["跟随系统", "Auto"],
+  textSize: ["字号", "Text size"], normal: ["标准", "Normal"], large: ["大", "Large"],
+  data: ["数据", "Data"], version: ["版本", "Version"], generated: ["生成于", "Generated"], checkUpdate: ["检查更新", "Check for update"], importFile: ["从文件导入", "Import from file"],
+  upToDate: ["已是最新", "Already up to date"], offline: ["没有网络，继续用手机里保存的数据", "Offline — using the copy saved on this phone"], updated: ["已更新：{s}", "Updated: {s}"],
+  unlockTitle: ["输入行程码", "Enter the trip code"], unlockHint: ["行程码在发给你的消息里。只需要输入一次。", "The code is in the message you were sent. You only enter it once."],
+  unlock: ["打开行程", "Open the trip"], wrongCode: ["行程码不对，再检查一下", "That code didn't work — check it again"], needNet: ["第一次打开需要联网", "The first time needs an internet connection"],
+  iosHint: ["先装到主屏幕：点 Safari 底部的「分享」→「添加到主屏幕」，然后从主屏幕的图标打开，再输入行程码。", "Install it first: tap Share at the bottom of Safari → Add to Home Screen. Then open it from the new icon and enter the code there."],
+  install: ["安装到手机", "Install app"], orFile: ["或者导入文件", "or import a file"],
+  expand: ["展开", "more"], nothing: ["这天没有安排", "Nothing planned"], allClear: ["都做完了", "All done"], noneHere: ["这里没有内容", "Nothing here"],
+  seats: ["座位", "Seats"], gate: ["检票口", "Gate"], checkin: ["入住", "Stay"], cancel: ["取消", "Cancel"], file: ["截图", "Screenshot"], when: ["时间", "When"],
+  back: ["返回", "Back"], prevDay: ["前一天", "Previous"], nextDay: ["后一天", "Next"], hotelTbd: ["还没定", "Not decided"],
+  tPre: ["预订", "Book"], tConf: ["确认", "Confirm"], tDay: ["当天", "On the day"],
+  sBooked: ["已订", "Booked"], sNot: ["未订", "Not booked"], sCancel: ["已取消", "Cancelled"],
+  chg: ["{n} 处修改", "{n} changed"], add: ["{n} 项新增", "{n} new"], rem: ["{n} 项删除", "{n} removed"], days: ["{n} 天有变化", "{n} days changed"],
+  sameVer: ["两部手机版本号一样，就是同一份数据。", "If both phones show the same version, they have the same data."],
+  lock: ["清除这台手机上的行程数据", "Remove trip data from this phone"], lockConfirm: ["确定清除？勾选记录也会清除。", "Remove all trip data and check marks from this phone?"],
+  tomorrow: ["明天", "Tomorrow"], overdueN: ["{n} 项待办逾期", "{n} to-dos overdue"],
+};
+const L = () => (PREFS.lang === "en" ? 1 : 0);
+function t(key, vars) { let s = (UI[key] || [key, key])[L()]; for (const k in vars || {}) s = s.replace("{" + k + "}", vars[k]); return s; }
+function tr(s) { if (!s || PREFS.lang !== "en" || !DATA || !DATA.en) return s || ""; return DATA.en[s] || s; }
+const STATUS = { "已订": ["p-ok", "sBooked"], "未订": ["p-warn", "sNot"], "已取消": ["p-mute", "sCancel"] };
+const TYPE = { "预订": ["p-blue", "tPre"], "确认": ["p-warn", "tConf"], "当天": ["p-mute", "tDay"] };
+
+/* ------------------------------------------------------------------ dom */
+function h(tag, a, ...kids) {
+  const el = document.createElement(tag);
+  for (const k in a || {}) {
+    const v = a[k];
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat(Infinity)) if (c != null && c !== false) el.append(c instanceof Node ? c : String(c));
+  return el;
+}
+const ICONS = {
+  today: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  trip: '<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H17a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h8.5"/>',
+  wallet: '<path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M14 5v2M14 11v2M14 17v2"/>',
+  todo: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/>',
+  more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+  train: '<rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 11h14M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/>',
+  flight: '<path d="M10.5 3.5c0-.8.7-1.5 1.5-1.5s1.5.7 1.5 1.5V9l7.5 4.5V16l-7.5-2.5v5l2 1.5V22L12 21l-3.5 1v-2l2-1.5v-5L3 16v-2.5L10.5 9z"/>',
+  hotel: '<path d="M3 19V6M21 19v-6a3 3 0 0 0-3-3h-8v6M3 16h18"/><circle cx="6.5" cy="12" r="2"/>',
+  ticket: '<path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M10 9v6"/>',
+  bus: '<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M7 21v-3M17 21v-3"/><circle cx="8" cy="14.5" r=".6"/><circle cx="16" cy="14.5" r=".6"/>',
+  doc: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/>',
+  alert: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h0"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  car: '<path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM5 11h14"/>',
+  clip: '<path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L14 7"/>',
+  left: '<path d="m15 18-6-6 6-6"/>', right: '<path d="m9 18 6-6-6-6"/>',
+  bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/>',
+};
+function icon(name) {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("fill", "none"); s.setAttribute("stroke", "currentColor");
+  s.setAttribute("stroke-width", "1.8"); s.setAttribute("stroke-linecap", "round"); s.setAttribute("stroke-linejoin", "round"); s.setAttribute("aria-hidden", "true");
+  s.innerHTML = ICONS[name] || ""; // static, trusted markup only
+  return s;
+}
+let toastT;
+function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), 2200); }
+async function copy(v) {
+  try { await navigator.clipboard.writeText(v); }
+  catch (e) { const ta = h("textarea", { style: "position:fixed;opacity:0" }, v); document.body.append(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); if (!ok) return toast(t("copyFail")); }
+  if (navigator.vibrate) navigator.vibrate(12);
+  toast(t("copied") + " · " + v);
+}
+const codeChip = (k, v) => h("button", { class: "code", onclick: (e) => { e.stopPropagation(); copy(v); } }, h("span", { class: "k" }, k), h("span", { class: "v" }, v));
+
+/* Text with tappable phone numbers and copyable order numbers. Builds nodes, never HTML. */
+const TOKEN = /(\+\d{8,14}|\b0\d{2,3}-\d{7,8}\b|\b1[3-9]\d{9}\b|\bEB\d{8}\b|\b\d{6,}\b)/g; // no lookbehind: older iOS Safari can't parse it
+function rich(s) {
+  const out = []; let last = 0; s = s || "";
+  for (const m of s.matchAll(TOKEN)) {
+    if (m.index > last) out.push(s.slice(last, m.index));
+    const v = m[0];
+    if (/^(\+|0\d{2,3}-|1[3-9]\d{9}$)/.test(v)) out.push(h("a", { class: "tel", href: "tel:" + v, onclick: (e) => e.stopPropagation() }, v));
+    else out.push(h("button", { class: "inl", onclick: (e) => { e.stopPropagation(); copy(v); } }, v));
+    last = m.index + v.length;
+  }
+  out.push(s.slice(last));
+  return out;
+}
+
+/* ------------------------------------------------------------------ time */
+const Q = new URLSearchParams(location.search);
+function now() {
+  const d = new Date();
+  if (Q.get("date")) { const [y, m, dd] = Q.get("date").split("-").map(Number); d.setFullYear(y, m - 1, dd); }
+  if (Q.get("time")) { const [hh, mm] = Q.get("time").split(":").map(Number); d.setHours(hh, mm, 0, 0); }
+  return d;
+}
+const pad = (n) => String(n).padStart(2, "0");
+const isoOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const todayIso = () => isoOf(now());
+const nowMin = () => { const d = now(); return d.getHours() * 60 + d.getMinutes(); };
+const dateOf = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
+const addDays = (iso, n) => { const d = dateOf(iso); d.setDate(d.getDate() + n); return isoOf(d); };
+const dayDiff = (a, b) => Math.round((dateOf(b) - dateOf(a)) / 864e5);
+const WD = [["周日", "周一", "周二", "周三", "周四", "周五", "周六"], ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]];
+const MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function fmtDate(iso, withWd = true) {
+  const d = dateOf(iso), w = WD[L()][d.getDay()];
+  return L() ? `${withWd ? w + ", " : ""}${d.getDate()} ${MO[d.getMonth()]}` : `${d.getMonth() + 1}月${d.getDate()}日${withWd ? " " + w : ""}`;
+}
+const shortDate = (iso) => { const d = dateOf(iso); return `${d.getMonth() + 1}/${d.getDate()}`; };
+function clock(label) { const m = /(\d{1,2}):(\d{2})/.exec(label || ""); return m ? +m[1] * 60 + +m[2] : null; }
+function untilText(mins) {
+  if (mins < 60) return t("inMin", { n: mins });
+  if (mins < 48 * 60) return t("inHM", { h: Math.floor(mins / 60), m: mins % 60 });
+  return L() ? `in ${Math.round(mins / 1440)} days` : `${Math.round(mins / 1440)} 天后`;
+}
+
+/* ------------------------------------------------------------------ data helpers */
+const day = (iso) => DATA.days.find((d) => d.date === iso);
+const people = () => (DATA.trip.people || []).join(" & ");
+const tripStart = () => DATA.trip.start || DATA.days[0].date;
+const tripEnd = () => DATA.trip.end || DATA.days[DATA.days.length - 1].date;
+const isDone = (td) => (td.id in CHECKS ? CHECKS[td.id] : td.done);
+const cleanTitle = (s) => (s || "").replace(/【[^】]*】/g, "").replace(/\s*\[(?:Booked|Not booked|Rebooked)[^\]]*\]/gi, "").trim();
+const kindOf = (b) => b.kind || (/^高铁/.test(b.title) ? "train" : /^航班/.test(b.title) ? "flight" : /^接驳/.test(b.title) ? "bus" : "ticket");
+const live = (b) => b.status !== "已取消";
+const nights = (b) => (b.kind === "hotel" && b.dates.length > 1 ? b.dates.slice(0, -1) : b.dates); // "12/16" = one night, "12/9–12/12" = check-out 12/12
+const ticketsOn = (iso) => DATA.bookings.filter((b) => live(b) && b.kind !== "hotel" && b.kind !== "doc" && b.dates.includes(iso));
+const hotelOn = (iso) => DATA.bookings.find((b) => live(b) && b.kind === "hotel" && nights(b).includes(iso));
+const CODE_RE = /\b(?:[GDCKZT]\d{2,4}|\d[A-Z]\d{3,4}|[A-Z]{2}\d{3,4})\b/g;
+function bookingFor(item, iso) {
+  const codes = (item.title.match(CODE_RE) || []);
+  const c = clock(item.time), hhmm = c == null ? null : `${pad(Math.floor(c / 60))}:${pad(c % 60)}`;
+  return ticketsOn(iso).find((b) => codes.some((x) => b.title.includes(x)) || (hhmm && b.title.includes(" " + hhmm)));
+}
+// "On the day" items quietly lapse once their day is over; only booking / confirm tasks can be overdue.
+const lapsed = (x) => x.type === "当天" && x.date < todayIso() && !isDone(x);
+const overdueTodos = () => DATA.todos.filter((x) => !isDone(x) && !lapsed(x) && x.date < todayIso());
+const hotelLabel = (b) => (L() ? hotelName({ title: tr(b.title) }) : hotelName(b));
+const hotelName = (b) => cleanTitle(b.title).replace(/\d{1,2}\/\d{1,2}(\s*[–-]\s*\d{1,2}\/\d{1,2})?/, "").replace(/\s+/g, " ").trim();
+
+/* ------------------------------------------------------------------ components */
+function pillStatus(s) { const m = STATUS[s]; return m ? h("span", { class: "pill " + m[0] }, t(m[1])) : s ? h("span", { class: "pill p-mute" }, tr(s)) : null; }
+function pillType(s) { const m = TYPE[s]; return m ? h("span", { class: "pill " + m[0] }, t(m[1])) : null; }
+
+function ticketCard(b, opts = {}) {
+  const k = kindOf(b), ok = b.status === "已订", past = opts.past;
+  const metas = [];
+  if (b.seats) metas.push([t("seats"), tr(b.seats)]);
+  if (b.gate) metas.push([t("gate"), b.gate]);
+  if (b.checkin) metas.push([t("checkin"), tr(b.checkin)]);
+  if (b.cancel) metas.push([t("cancel"), tr(b.cancel)]);
+  return h("div", { class: `card tk ${ok ? "ok" : b.status === "未订" ? "todo" : ""} ${past ? "past" : ""}` },
+    h("div", { class: "top" },
+      h("div", { class: "ic" }, icon(k)),
+      h("div", { class: "grow" },
+        h("div", { class: "ti" }, tr(b.title), " ", pillStatus(b.status)),
+        b.when && b.when !== b.status ? h("div", { class: "when" }, tr(b.when)) : null)),
+    (b.refs || []).length ? h("div", { class: "codes" }, b.refs.map((r) => codeChip(tr(r.k), r.v))) : null,
+    metas.length ? h("dl", { class: "meta" }, metas.map(([a, v]) => [h("dt", {}, a), h("dd", {}, rich(v))])) : null,
+    b.how && !opts.compact ? h("div", { class: "how" }, rich(tr(b.how))) : null,
+    b.note ? h("div", { class: "note " + (b.note.includes("⚠") ? "warn" : "") }, rich(tr(b.note))) : null,
+    b.address ? addressBlock(hotelName(b), b.address, b.tel) : (b.tel || []).length ? h("div", { class: "btns" }, b.tel.map(telBtn)) : null,
+    (b.files || []).length && !opts.compact ? h("div", { class: "file" }, icon("clip"), t("file") + "：" + b.files.join(" · ")) : null);
+}
+const telBtn = (n) => h("a", { class: "btn", href: "tel:" + n.replace(/[^\d+]/g, "") }, icon("phone"), n);
+const amap = (q) => "https://uri.amap.com/search?keyword=" + encodeURIComponent(q);
+function addressBlock(name, addr, tels) {
+  return [
+    h("div", { class: "addr" }, addr),
+    h("div", { class: "btns" },
+      h("button", { class: "btn primary", onclick: () => driver(name, addr, tels) }, icon("car"), t("showDriver")),
+      h("a", { class: "btn", href: amap(addr), target: "_blank", rel: "noopener" }, icon("pin"), t("map")),
+      (tels || []).slice(0, 1).map(telBtn)),
+  ];
+}
+function driver(name, addr, tels) {
+  const ov = h("div", { class: "ov", onclick: () => ov.remove() },
+    h("div", { class: "eyebrow" }, "请带我去这里 · Please take me here"),
+    h("div", { class: "big" }, name),
+    h("div", { class: "addr2" }, addr),
+    (tels || []).length ? h("div", { class: "tel2 muted" }, "电话 ", tels.join(" / ")) : null,
+    h("div", { class: "grow" }),
+    h("button", { class: "btn block" }, t("close")));
+  document.body.append(ov);
+}
+
+function timeline(iso, items, live) {
+  const nm = nowMin(); let nextDone = false;
+  return h("ul", { class: "tl" }, items.map((it) => {
+    const c = clock(it.time), b = bookingFor(it, iso);
+    let cls = it.booking === "已订" ? "booked" : "";
+    if (live && c != null) {
+      if (c + 45 < nm) cls += " past";
+      else if (!nextDone) { cls += " isnext"; nextDone = true; }
+    }
+    const notes = it.notes || [];
+    const warnNotes = notes.filter((n) => n.includes("⚠")), otherNotes = notes.filter((n) => !n.includes("⚠"));
+    const hasMore = (it.detail || "").length > 60 || otherNotes.length;
+    const li = h("li", { class: cls, onclick: (e) => { if (!e.target.closest("a,button")) li.classList.toggle("open"); } },
+      h("div", { class: "tm" + (clock(it.time) == null ? " word" : "") }, tr(it.time) || "·"),
+      h("div", { class: "bd" },
+        h("div", { class: "ti" }, cleanTitle(tr(it.title)), " ", it.booking === "已订" ? pillStatus("已订") : it.booking ? h("span", { class: "pill p-warn" }, tr(it.booking)) : null),
+        b && b.refs ? h("div", { class: "codes" }, b.refs.map((r) => codeChip(tr(r.k), r.v)), b.gate ? codeChip(t("gate"), b.gate) : null) : null,
+        it.detail ? h("div", { class: "de" }, rich(tr(it.detail))) : null,
+        warnNotes.map((n) => h("div", { class: "nt warn" }, rich(tr(n)))),
+        otherNotes.map((n) => h("div", { class: "nt" }, rich(tr(n)))),
+        hasMore ? h("div", { class: "more" }, t("expand") + " ›") : null,
+        !/→|->/.test(it.title) && it.title.length < 40 ? h("div", { class: "acts" }, h("a", { class: "btn", href: amap(cleanTitle(it.title).replace(/[（(].*$/, "")), target: "_blank", rel: "noopener" }, icon("pin"), t("map"))) : null));
+    return li;
+  }));
+}
+
+function todoRow(td, showDate) {
+  const done = isDone(td);
+  const row = h("label", { class: "todo" + (done ? " done" : "") },
+    h("input", { type: "checkbox", checked: done, onchange: (e) => {
+      CHECKS[td.id] = e.target.checked; S.set("checks", CHECKS);
+      row.classList.toggle("done", e.target.checked);
+      if (navigator.vibrate) navigator.vibrate(10);
+      updateBadge();
+    } }),
+    h("div", { class: "grow" },
+      h("div", { class: "tx" }, rich(tr(td.text))),
+      h("div", { class: "mt" }, showDate ? h("span", {}, shortDate(td.date)) : null, td.time && td.time !== "已完成" ? h("span", {}, tr(td.time)) : null, pillType(td.type)),
+      td.note ? h("div", { class: "no" + (td.note.includes("⚠") ? " warn" : "") }, rich(tr(td.note))) : null));
+  return row;
+}
+
+function deadlineBanners(withinH) { // deadline times are Beijing time unless they carry an offset
+  const n = now();
+  return (DATA.deadlines || []).map((d) => ({ d, left: (new Date(/(Z|[+-]\d\d:\d\d)$/.test(d.at) ? d.at : d.at + "+08:00") - n) / 6e4 })).filter((x) => x.left > 0 && x.left < withinH * 60).map(({ d, left }) =>
+    h("div", { class: "banner warn" }, icon("clock"), h("div", {}, h("b", {}, tr(d.text)), h("div", { class: "small" }, fmtDate(d.at.slice(0, 10), false) + " " + d.at.slice(11, 16) + " · " + t("untilDl", { t: untilText(Math.round(left)).replace(/^in |后$/g, "") })))));
+}
+
+function sec(title, count) { return h("div", { class: "sec" }, h("h2", {}, title), count != null ? h("span", { class: "count" }, count) : null); }
+
+/* ------------------------------------------------------------------ views */
+function viewToday() {
+  const iso = todayIso(), start = tripStart(), end = tripEnd();
+  if (iso < start) return viewPreTrip(iso, start);
+  if (iso > end) return [h("div", { class: "hero" }, h("div", { class: "eyebrow" }, people()), h("div", { class: "h1" }, t("tripOver"))), h("a", { class: "btn", href: "#trip" }, t("trip"))];
+  const d = day(iso) || { date: iso, items: [], city: "" };
+  const n = dayDiff(start, iso) + 1, total = dayDiff(start, end) + 1;
+  const out = [iosBanner()];
+  out.push(h("div", { class: "hero" },
+    h("div", { class: "eyebrow" }, t("dayN", { n, t: total })),
+    h("div", { class: "h1" }, fmtDate(iso)),
+    d.city ? h("div", { class: "route" }, h("span", { class: "chip" }, icon("pin"), tr(d.city))) : null));
+
+  const od = overdueTodos();
+  if (od.length) out.push(h("a", { class: "banner danger", href: "#todo", style: "text-decoration:none" }, icon("alert"), h("div", {}, h("b", {}, t("overdueN", { n: od.length })))));
+  out.push(deadlineBanners(72));
+
+  // up next
+  const nm = nowMin();
+  const timed = d.items.filter((it) => clock(it.time) != null);
+  const nx = timed.find((it) => clock(it.time) + 45 >= nm);
+  if (nx) {
+    const c = clock(nx.time), b = bookingFor(nx, iso), mins = c - nm;
+    out.push(sec(t("upNext")));
+    out.push(h("div", { class: "card next" },
+      h("div", { class: "row" }, h("div", { class: "big-time" }, nx.time.match(/\d{1,2}:\d{2}/)[0]), h("div", { class: "grow" }), h("div", { class: "when" }, mins > 0 ? untilText(mins) : t("nowOn"))),
+      h("div", { class: "t" }, cleanTitle(tr(nx.title))),
+      b && b.refs ? h("div", { class: "codes" }, b.refs.map((r) => codeChip(tr(r.k), r.v)), b.gate ? codeChip(t("gate"), b.gate) : null, b.seats ? codeChip(t("seats"), tr(b.seats)) : null) : null,
+      nx.detail ? h("div", { class: "small muted clamp", style: "margin-top:8px", onclick: (e) => e.currentTarget.classList.toggle("clamp") }, rich(tr(nx.detail))) : null));
+  }
+
+  const tks = ticketsOn(iso);
+  if (tks.length) { out.push(sec(t("todayTickets"), tks.length)); tks.forEach((b) => out.push(ticketCard(b, { compact: true }))); }
+
+  out.push(sec(t("schedule")));
+  out.push(d.items.length ? h("div", { class: "card" }, timeline(iso, d.items, true)) : h("div", { class: "card empty" }, t("nothing")));
+
+  const tds = DATA.todos.filter((x) => x.date === iso);
+  if (tds.length) { out.push(sec(t("todayTodos"), tds.filter((x) => !isDone(x)).length + "/" + tds.length)); out.push(h("div", { class: "card", style: "padding-top:2px;padding-bottom:2px" }, tds.map((x) => todoRow(x)))); }
+
+  out.push(tonightCard(iso, d));
+  const tips = (DATA.tips || []).filter((x) => x.date === iso);
+  if (tips.length) { out.push(sec(t("tipsToday"))); out.push(h("div", { class: "card", style: "padding-top:2px;padding-bottom:2px" }, tips.map((x) => h("div", { class: "tip" }, h("div", {}, rich(tr(x.text))))))); }
+  return out;
+}
+
+function tonightCard(iso, d) {
+  const hb = hotelOn(iso);
+  if (!hb && !(d && d.hotel)) return null;
+  const out = [sec(t("tonight"))];
+  if (hb) {
+    out.push(h("div", { class: "card tk ok" },
+      h("div", { class: "top" }, h("div", { class: "ic" }, icon("hotel")), h("div", { class: "grow" }, h("div", { class: "ti" }, hotelLabel(hb)), hb.checkin ? h("div", { class: "when" }, tr(hb.checkin)) : null)),
+      (hb.refs || []).length ? h("div", { class: "codes" }, hb.refs.map((r) => codeChip(tr(r.k), r.v))) : null,
+      hb.address ? addressBlock(hotelName(hb), hb.address, hb.tel) : null,
+      d && d.hotel && d.hotel.note ? h("div", { class: "note small muted", style: "margin-top:10px" }, rich(tr(d.hotel.note))) : null));
+  } else out.push(h("div", { class: "card" }, h("div", { class: "ti" }, cleanTitle(tr(d.hotel.name))), d.hotel.note ? h("div", { class: "small muted" }, rich(tr(d.hotel.note))) : null));
+  return out;
+}
+
+function viewPreTrip(iso, start) {
+  const n = dayDiff(iso, start), out = [iosBanner()];
+  out.push(h("div", { class: "hero" },
+    h("div", { class: "eyebrow" }, people() + " · " + (DATA.trip.title || "")),
+    h("div", { class: "h1" }, n === 1 ? t("tomorrowGo") : t("daysToGo", { n })),
+    h("div", { class: "sub" }, fmtDate(start) + " → " + fmtDate(tripEnd())),
+    h("div", { class: "route" }, [...new Set(DATA.days.map((d) => tr(d.city).split(/→|->|\//).map((s) => s.replace(/\s*[（(].*?[)）]/g, "").trim())).flat())].slice(0, 9).map((c) => h("span", { class: "chip" }, c)))));
+  out.push(deadlineBanners(24 * 14));
+  const first = DATA.bookings.filter((b) => live(b) && b.dates.length && b.kind !== "doc").sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : a.dates[0] > b.dates[0] ? 1 : 0))[0];
+  if (first) { out.push(sec(t("firstLeg"))); out.push(ticketCard(first, { compact: true })); }
+  const pre = DATA.todos.filter((x) => x.date <= addDays(start, 2) && !lapsed(x)).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  const open = pre.filter((x) => !isDone(x));
+  out.push(sec(t("beforeTrip"), open.length + "/" + pre.length));
+  out.push(h("div", { class: "card", style: "padding-top:2px;padding-bottom:2px" }, open.length ? open.map((x) => todoRow(x, true)) : h("div", { class: "empty" }, t("allClear"))));
+  out.push(h("div", { class: "btns" }, h("a", { class: "btn", href: "#day/" + start }, t("preview"), icon("right"))));
+  return out;
+}
+
+function viewTrip() {
+  const iso = todayIso();
+  return [
+    h("div", { class: "hero" }, h("div", { class: "eyebrow" }, people()), h("div", { class: "h1" }, DATA.trip.title ? tr(DATA.trip.title) : t("trip")), h("div", { class: "sub" }, fmtDate(tripStart(), false) + " – " + fmtDate(tripEnd(), false) + " · " + DATA.days.length + (L() ? " days" : " 天"))),
+    h("div", { class: "dlist" }, DATA.days.map((d) => {
+      const hb = hotelOn(d.date);
+      const hl = d.items.filter((it) => !/^(午餐|晚餐|早餐)/.test(it.time)).slice(0, 3).map((it) => cleanTitle(tr(it.title)).replace(/（.*?）|\(.*?\)/g, "")).join(" · ");
+      return h("a", { class: "card day" + (d.date === iso ? " today" : d.date < iso ? " past" : ""), href: "#day/" + d.date },
+        h("div", { class: "dt" }, h("div", { class: "d" }, dateOf(d.date).getDate()), h("div", { class: "w" }, (L() ? MO[dateOf(d.date).getMonth()] + " " : "") + WD[L()][dateOf(d.date).getDay()])),
+        h("div", { style: "min-width:0" }, h("div", { class: "ct" }, tr(d.city)), h("div", { class: "hl" }, hl), hb ? h("div", { class: "hotel" }, "⌂ " + hotelLabel(hb)) : null),
+        h("div", { class: "chev" }, icon("right")));
+    })),
+  ];
+}
+
+function viewDay(iso) {
+  const d = day(iso);
+  if (!d) return [h("a", { class: "back", href: "#trip" }, icon("left"), t("back")), h("div", { class: "empty" }, t("nothing"))];
+  const i = DATA.days.indexOf(d), prev = DATA.days[i - 1], next = DATA.days[i + 1], isToday = iso === todayIso();
+  const out = [h("a", { class: "back", href: "#trip" }, icon("left"), t("trip")),
+    h("div", { class: "hero" }, h("div", { class: "eyebrow" }, t("dayN", { n: dayDiff(tripStart(), iso) + 1, t: dayDiff(tripStart(), tripEnd()) + 1 })), h("div", { class: "h1" }, fmtDate(iso)), h("div", { class: "route" }, h("span", { class: "chip" }, icon("pin"), tr(d.city))))];
+  const tks = ticketsOn(iso);
+  out.push(sec(t("schedule")));
+  out.push(d.items.length ? h("div", { class: "card" }, timeline(iso, d.items, isToday)) : h("div", { class: "card empty" }, t("nothing")));
+  if (tks.length) { out.push(sec(t("wallet"), tks.length)); tks.forEach((b) => out.push(ticketCard(b, { compact: true }))); }
+  const tds = DATA.todos.filter((x) => x.date === iso);
+  if (tds.length) { out.push(sec(t("todo"))); out.push(h("div", { class: "card", style: "padding-top:2px;padding-bottom:2px" }, tds.map((x) => todoRow(x)))); }
+  out.push(tonightCard(iso, d));
+  const tips = (DATA.tips || []).filter((x) => x.date === iso);
+  if (tips.length) { out.push(sec(t("tipsToday"))); out.push(h("div", { class: "card", style: "padding-top:2px;padding-bottom:2px" }, tips.map((x) => h("div", { class: "tip" }, h("div", {}, rich(tr(x.text))))))); }
+  out.push(h("div", { class: "daynav" },
+    prev ? h("a", { class: "btn", href: "#day/" + prev.date }, icon("left"), shortDate(prev.date)) : h("span", {}),
+    next ? h("a", { class: "btn", href: "#day/" + next.date }, shortDate(next.date), icon("right")) : h("span", {})));
+  return out;
+}
+
+function viewWallet() {
+  const iso = todayIso();
+  const first = (b) => b.dates[0] || "9999";
+  const all = DATA.bookings.slice().sort((a, b) => (first(a) < first(b) ? -1 : first(a) > first(b) ? 1 : 0));
+  const isPast = (b) => b.dates.length && b.dates[b.dates.length - 1] < iso;
+  const groups = {
+    up: all.filter((b) => live(b) && !isPast(b) && b.kind !== "doc"),
+    book: all.filter((b) => b.status === "未订" && !isPast(b)),
+    all,
+  };
+  const f = groups[PREFS.wallet] ? PREFS.wallet : "up";
+  const labels = { up: t("upcoming"), book: t("toBook"), all: t("all") };
+  const out = [h("div", { class: "hero" }, h("div", { class: "h1" }, t("wallet")))];
+  out.push(h("div", { class: "seg" }, Object.keys(groups).map((k) => h("button", { class: f === k ? "on" : "", onclick: () => { PREFS.wallet = k; savePrefs(); render(); } }, labels[k], h("span", { class: "n" }, groups[k].length)))));
+  const list = groups[f];
+  if (!list.length) return out.concat(h("div", { class: "card empty" }, t("noneHere")));
+  let lastDate = null;
+  for (const b of list) {
+    const d = b.dates[0] || "";
+    if (d !== lastDate) { out.push(h("div", { class: "group-h" }, d ? fmtDate(d) + (d === iso ? " · " + t("today") : "") : t("docs"))); lastDate = d; }
+    out.push(ticketCard(b, { past: isPast(b) }));
+  }
+  return out;
+}
+
+function viewTodo() {
+  const iso = todayIso();
+  const all = DATA.todos;
+  const groups = {
+    open: all.filter((x) => !isDone(x) && !lapsed(x)),
+    over: overdueTodos(),
+    today: all.filter((x) => x.date === iso),
+    done: all.filter((x) => isDone(x)),
+  };
+  const labels = { open: t("open"), over: t("overdue"), today: t("today"), done: t("done") };
+  const f = groups[PREFS.todo] ? PREFS.todo : "open";
+  const out = [h("div", { class: "hero" }, h("div", { class: "h1" }, t("todo")))];
+  out.push(h("div", { class: "seg" }, Object.keys(groups).map((k) => h("button", { class: f === k ? "on" : "", onclick: () => { PREFS.todo = k; savePrefs(); render(); } }, labels[k], h("span", { class: "n" }, groups[k].length)))));
+  const list = groups[f];
+  if (!list.length) return out.concat(h("div", { class: "card empty" }, f === "done" ? t("noneHere") : t("allClear")));
+  let cur = null, box = null;
+  for (const x of list) {
+    if (x.date !== cur) {
+      cur = x.date;
+      const over = x.date < iso && !isDone(x) ;
+      out.push(h("div", { class: "group-h" + (over && f !== "done" ? " over" : "") }, fmtDate(x.date) + (x.date === iso ? " · " + t("today") : "")));
+      box = h("div", { class: "card", style: "padding-top:2px;padding-bottom:2px" }); out.push(box);
+    }
+    box.append(todoRow(x));
+  }
+  return out;
+}
+
+function viewMore(sub) {
+  if (sub === "tips") {
+    const groups = {};
+    for (const x of DATA.tips || []) { const g = x.group || (x.date ? fmtDate(x.date) : ""); (groups[g] = groups[g] || []).push(x); }
+    return [h("a", { class: "back", href: "#more" }, icon("left"), t("more")), h("div", { class: "hero" }, h("div", { class: "h1" }, t("tips"))),
+      Object.entries(groups).map(([g, xs]) => [h("div", { class: "group-h" }, tr(g)), h("div", { class: "card", style: "padding-top:2px;padding-bottom:2px" }, xs.map((x) => h("div", { class: "tip" }, h("div", {}, rich(tr(x.text))))))])];
+  }
+  if (sub === "contacts") {
+    const hotels = DATA.bookings.filter((b) => live(b) && (b.tel || []).length);
+    return [h("a", { class: "back", href: "#more" }, icon("left"), t("more")), h("div", { class: "hero" }, h("div", { class: "h1" }, t("contacts"))),
+      h("div", { class: "card list" },
+        hotels.map((b) => h("div", { class: "set" }, h("div", { class: "lb" }, b.kind === "hotel" ? hotelLabel(b) : cleanTitle(tr(b.title))), b.dates.length ? h("div", { class: "small muted" }, b.dates.map(shortDate).filter((_, i, a) => i === 0 || i === a.length - 1).join(" – ")) : null, h("div", { class: "btns", style: "margin-top:8px" }, b.tel.map(telBtn)))),
+        (DATA.contacts || []).map((c) => h("div", { class: "set" }, h("div", { class: "lb" }, tr(c.name)), c.note ? h("div", { class: "small muted" }, tr(c.note)) : null, h("div", { class: "btns", style: "margin-top:8px" }, telBtn(c.tel)))))];
+  }
+  const opt = (key, val, label) => h("button", { class: PREFS[key] === val ? "on" : "", onclick: () => { PREFS[key] = val; savePrefs(); applyPrefs(); render(); } }, label);
+  return [
+    h("div", { class: "hero" }, h("div", { class: "h1" }, t("more"))),
+    h("div", { class: "card list" },
+      h("a", { class: "lrow", href: "#more/tips" }, icon("bulb"), h("span", { class: "grow" }, t("tips")), icon("right")),
+      h("a", { class: "lrow", href: "#more/contacts" }, icon("phone"), h("span", { class: "grow" }, t("contacts")), icon("right"))),
+    sec(t("settings")),
+    h("div", { class: "card list" },
+      h("div", { class: "set" }, h("div", { class: "lb" }, t("language")), h("div", { class: "opt" }, opt("lang", "zh", "中文"), opt("lang", "en", "English"))),
+      h("div", { class: "set" }, h("div", { class: "lb" }, t("theme")), h("div", { class: "opt" }, opt("theme", "dark", t("dark")), opt("theme", "auto", t("auto")), opt("theme", "light", t("light")))),
+      h("div", { class: "set" }, h("div", { class: "lb" }, t("textSize")), h("div", { class: "opt" }, opt("big", false, t("normal")), opt("big", true, t("large"))))),
+    sec(t("data")),
+    h("div", { class: "card list" },
+      h("div", { class: "set" },
+        h("div", { class: "row" }, h("div", { class: "grow" }, t("version")), h("span", { class: "ver" }, DATA.hash || "—")),
+        h("div", { class: "small muted", style: "margin-top:4px" }, t("generated") + " " + (DATA.generated_at || "").replace("T", " ").slice(0, 16)),
+        h("div", { class: "tiny faint", style: "margin-top:6px" }, t("sameVer"))),
+      h("button", { class: "lrow", onclick: () => checkUpdate(true) }, icon("refresh"), h("span", { class: "grow" }, t("checkUpdate"))),
+      h("label", { class: "lrow" }, icon("clip"), h("span", { class: "grow" }, t("importFile")), h("input", { type: "file", class: "hidden", onchange: (e) => importFile(e.target.files[0]) }))),
+    h("div", { class: "btns", style: "margin-top:18px" }, h("button", { class: "btn", style: "color:var(--danger)", onclick: () => { if (confirm(t("lockConfirm"))) { S.del("data"); S.del("key"); S.del("checks"); location.hash = ""; location.reload(); } } }, t("lock"))),
+  ];
+}
+
+// iOS keeps Home Screen apps' storage separate from Safari's, so the app must be installed and used from the icon.
+const IOS_BROWSER = /iphone|ipad|ipod/i.test(navigator.userAgent) && !navigator.standalone;
+const iosBanner = () => (IOS_BROWSER ? h("div", { class: "banner info" }, icon("alert"), h("div", {}, t("iosHint"))) : null);
+function viewUnlock() {
+  const ios = IOS_BROWSER;
+  const inp = h("input", { id: "code", inputmode: "text", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", placeholder: "XXXX-XXXX-XXXX", value: KEY || "" });
+  const err = h("div", { class: "err" });
+  const go = async () => {
+    err.textContent = "";
+    const code = inp.value.trim();
+    try { const d = await fetchData(code); KEY = code; S.set("key", code); setData(d, false); location.hash = "#today"; render(); }
+    catch (e) { err.textContent = e.message === "net" ? t("needNet") : t("wrongCode"); }
+  };
+  inp.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+  return [h("div", { class: "unlock" },
+    h("img", { class: "logo", src: "icon-192.png", alt: "" }),
+    h("div", { class: "opt", style: "margin-bottom:18px" }, ["zh", "en"].map((l) => h("button", { class: PREFS.lang === l ? "on" : "", onclick: () => { PREFS.lang = l; savePrefs(); render(); } }, l === "zh" ? "中文" : "English"))),
+    ios ? h("div", { class: "banner info" }, icon("alert"), h("div", {}, t("iosHint"))) : null,
+    h("div", { class: "h1", style: "margin-bottom:6px" }, t("unlockTitle")),
+    h("div", { class: "sub", style: "margin-bottom:18px" }, t("unlockHint")),
+    inp, err,
+    h("button", { class: "btn primary block", style: "margin-top:6px", onclick: go }, t("unlock")),
+    installBtn(),
+    h("label", { class: "btn block", style: "margin-top:10px;background:none" }, t("orFile"), h("input", { type: "file", class: "hidden", onchange: (e) => importFile(e.target.files[0]) })))];
+}
+let deferredInstall = null;
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstall = e; if (!DATA) render(); });
+function installBtn() { return deferredInstall ? h("button", { class: "btn block", style: "margin-top:10px", onclick: async () => { deferredInstall.prompt(); deferredInstall = null; render(); } }, t("install")) : null; }
+
+/* ------------------------------------------------------------------ crypto + update */
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const normCode = (c) => c.toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
+async function decrypt(env, code) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(normCode(code)), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: b64(env.salt), iterations: env.iter }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(env.iv) }, key, b64(env.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function valid(d) { return d && Array.isArray(d.days) && d.days.length && Array.isArray(d.bookings) && Array.isArray(d.todos) && d.hash; }
+async function fetchData(code) {
+  let env;
+  try { const r = await fetch("data.enc?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw 0; env = await r.json(); }
+  catch (e) { throw new Error("net"); }
+  let d;
+  try { d = await decrypt(env, code); } catch (e) { throw new Error("code"); }
+  if (!valid(d)) throw new Error("code");
+  return d;
+}
+function diffSummary(a, b) {
+  if (!a) return "";
+  const parts = [];
+  const cmp = (xs, ys, key) => {
+    const A = new Map(xs.map((x) => [key(x), JSON.stringify(x)])), B = new Map(ys.map((x) => [key(x), JSON.stringify(x)]));
+    let add = 0, rem = 0, chg = 0;
+    for (const [k, v] of B) if (!A.has(k)) add++; else if (A.get(k) !== v) chg++;
+    for (const k of A.keys()) if (!B.has(k)) rem++;
+    return { add, rem, chg };
+  };
+  const dd = cmp(a.days, b.days, (x) => x.date), bk = cmp(a.bookings, b.bookings, (x) => x.title), td = cmp(a.todos, b.todos, (x) => x.id);
+  const days = dd.add + dd.chg;
+  if (days) parts.push(t("days", { n: days }));
+  const chg = bk.chg + td.chg, add = bk.add + td.add, rem = bk.rem + td.rem;
+  if (chg) parts.push(t("chg", { n: chg }));
+  if (add) parts.push(t("add", { n: add }));
+  if (rem) parts.push(t("rem", { n: rem }));
+  return parts.join(L() ? ", " : "，") || (L() ? "details" : "细节");
+}
+function setData(d, announce) {
+  const old = DATA;
+  DATA = d; S.set("data", d);
+  if (announce && old && old.hash !== d.hash) toast(t("updated", { s: diffSummary(old, d) }));
+}
+let checking = false;
+async function checkUpdate(manual) {
+  if (!KEY || checking) return;
+  checking = true;
+  try {
+    const d = await fetchData(KEY);
+    if (DATA && d.hash === DATA.hash) { if (manual) toast(t("upToDate")); }
+    else { setData(d, true); render(); }
+  } catch (e) { if (manual) toast(e.message === "net" ? t("offline") : t("wrongCode")); }
+  finally { checking = false; }
+}
+async function importFile(file) {
+  if (!file) return;
+  try {
+    const j = JSON.parse(await file.text());
+    let d = j;
+    if (j.ct) { const code = KEY || prompt(t("unlockTitle")) || ""; d = await decrypt(j, code); if (!KEY) { KEY = code; S.set("key", code); } }
+    if (!valid(d)) throw 0;
+    setData(d, true); location.hash = "#today"; render();
+  } catch (e) { toast(t("wrongCode")); }
+}
+
+/* ------------------------------------------------------------------ shell */
+function applyPrefs() {
+  document.documentElement.dataset.theme = PREFS.theme;
+  document.documentElement.classList.toggle("big", !!PREFS.big);
+  document.documentElement.lang = L() ? "en" : "zh";
+  const dark = PREFS.theme === "dark" || (PREFS.theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#0f1614" : "#e9e3d6";
+}
+function updateBadge() {
+  const a = document.querySelector('nav.tabs a[href="#todo"]');
+  if (!a || !DATA) return;
+  const n = overdueTodos().length;
+  let dot = a.querySelector(".dot");
+  if (n && !dot) { dot = h("span", { class: "dot" }); a.append(dot); }
+  if (dot) { if (n) dot.textContent = n; else dot.remove(); }
+}
+const TABS = ["today", "trip", "wallet", "todo", "more"];
+function render() {
+  const app = document.getElementById("app"), nav = document.getElementById("tabs");
+  const [route, arg] = (location.hash.slice(1) || "today").split("/");
+  let view;
+  if (!valid(DATA)) { nav.classList.add("hidden"); view = viewUnlock(); }
+  else {
+    nav.classList.remove("hidden");
+    const tab = route === "day" ? "trip" : TABS.includes(route) ? route : "today";
+    nav.firstChild.replaceChildren(...TABS.map((k) => h("a", { href: "#" + k, class: k === tab ? "on" : "" }, icon(k), t(k))));
+    updateBadge();
+    view = route === "day" ? viewDay(arg) : route === "trip" ? viewTrip() : route === "wallet" ? viewWallet() : route === "todo" ? viewTodo() : route === "more" ? viewMore(arg) : viewToday();
+  }
+  app.replaceChildren(...[view].flat(Infinity).filter(Boolean));
+}
+let lastRoute = location.hash;
+addEventListener("hashchange", () => { render(); if (location.hash !== lastRoute) scrollTo(0, 0); lastRoute = location.hash; });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && DATA) { render(); checkUpdate(false); } });
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", applyPrefs);
+
+// trip code from a shared link: #k=XXXX-XXXX-XXXX
+const km = /[#&]k=([0-9A-Za-z-]+)/.exec(location.hash);
+if (km) { KEY = km[1]; S.set("key", KEY); history.replaceState(null, "", location.pathname + location.search); }
+applyPrefs();
+if (!valid(DATA)) DATA = null;
+render();
+if (KEY && !DATA) fetchData(KEY).then((d) => { setData(d, false); render(); }).catch(() => {});
+else checkUpdate(false);
+setInterval(() => { if (DATA && document.visibilityState === "visible" && ["", "#", "#today"].includes(location.hash)) render(); }, 60000);
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+</script>
+</body>
+</html>

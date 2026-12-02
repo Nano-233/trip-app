@@ -1,0 +1,10 @@
+# Only the app shell and the ENCRYPTED data.enc belong here. Never commit plain trip data or the trip code.
+*.json
+!manifest.json
+*.txt
+*.xlsx
+*.md
+!README.md
+
+# Encrypted data is held back until the owner OKs hosting it (see spec.md section 9). Delete this line to allow publishing.
+data.enc
